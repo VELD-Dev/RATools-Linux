@@ -48,10 +48,4 @@
     <AvaloniaResource Include="Resources\*.png;Resources\Icon.ico" />
   </ItemGroup>
 
-  <!-- TODO: remove once the dialogs are ported -->
-  <ItemGroup>
-    <Compile Remove="Views\*Dialog.xaml.cs" />
-    <None Include="Views\*.xaml" />
-  </ItemGroup>
-
 </Project>

@@ -41,6 +41,12 @@ namespace RATools.Views
         /// </summary>
         public static readonly IValueConverter IsNonZero = new FuncValueConverter<object, bool>(v => v != null && System.Convert.ToDouble(v) != 0.0);
 
+        public static readonly IValueConverter FullOpacityIfNonZero = new FuncValueConverter<object, double>(v => IsNonZero.Convert(v, typeof(bool), null, null) is true ? 1.0 : 0.4);
+
+        public static readonly IValueConverter WithTicketsTooltip = new FuncValueConverter<bool, string>(v => v
+            ? "Select only achievements with open tickets"
+            : "UserName and Web API Key must be provided to view ticket information");
+
         public static readonly IValueConverter ItalicIfTrue = new FuncValueConverter<bool, FontStyle>(v => v ? FontStyle.Italic : FontStyle.Normal);
 
         /// <summary>

@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:RATools.Views"
+             x:Class="RATools.Views.NewScriptDialog"
+             Width="1020" Height="580">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />
+    </Style>
+    <Style Selector="ComboBox.option">
+      <Setter Property="MinHeight" Value="28" />
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="300,16,*" Margin="16">
+    <Grid ColumnDefinitions="*,Auto">
+      <ContentControl Content="{Binding GameId}" />
+      <Button Grid.Column="1" Classes="accent" Margin="8,0,0,4" VerticalAlignment="Bottom" Content="_Search"
+              Command="{Binding SearchCommand}" IsEnabled="{Binding !IsGameLoaded}" IsDefault="True" />
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="10,8,10,4">
+      <TextBlock Classes="label" Text="Assets to dump" />
+      <TextBlock Grid.Column="1" Classes="label" Text="Open Tickets" />
+    </Grid>
+
+    <Border Grid.Row="2" Classes="card" Padding="0">
+      <ListBox ItemsSource="{Binding Assets}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid ColumnDefinitions="28,20,*,Auto">
+              <CheckBox MinWidth="0" Padding="0" VerticalAlignment="Center" IsChecked="{Binding IsSelected}" />
+              <Image Grid.Column="1" Width="14" Height="14" VerticalAlignment="Center"
+                     Source="{Binding ViewerImage, Converter={x:Static views:Converters.Image}}" ToolTip.Tip="{Binding ViewerType}" />
+              <TextBlock Grid.Column="2" Margin="4,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                         Text="{Binding Label}" FontStyle="{Binding IsUnpromoted, Converter={x:Static views:Converters.ItalicIfTrue}}" />
+              <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="{Binding OpenTicketCount}"
+                         Opacity="{Binding OpenTicketCount, Converter={x:Static views:Converters.FullOpacityIfNonZero}}" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+
+    <UniformGrid Grid.Row="3" Columns="3" Margin="0,10,0,0" IsEnabled="{Binding IsGameLoaded}">
+      <Button HorizontalAlignment="Stretch" Margin="0,0,4,0" Content="_All" Command="{Binding CheckAllCommand}" ToolTip.Tip="Select All Achievements" />
+      <Button HorizontalAlignment="Stretch" Margin="2,0" Content="_None" Command="{Binding UncheckAllCommand}" ToolTip.Tip="Deselect All Achievements" />
+      <!-- wrapped so the tool tip shows when the button is disabled -->
+      <Panel Margin="4,0,0,0" Background="Transparent" ToolTip.Tip="{Binding CanCheckWithTickets, Converter={x:Static views:Converters.WithTicketsTooltip}}">
+        <Button HorizontalAlignment="Stretch" Content="With _Tickets" Command="{Binding CheckWithTicketsCommand}"
+                IsEnabled="{Binding CanCheckWithTickets}" />
+      </Panel>
+    </UniformGrid>
+
+    <Grid Grid.Column="2" Grid.RowSpan="3" RowDefinitions="Auto,*">
+      <TextBlock Classes="label" Margin="10,0,0,4" VerticalAlignment="Bottom" Text="{Binding MemoryAddressesLabel}" />
+      <Border Grid.Row="1" Classes="card" Padding="0">
+        <ContentControl Content="{Binding MemoryAddresses}" />
+      </Border>
+    </Grid>
+
+    <Grid Grid.Column="2" Grid.Row="3" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,10,0,0">
+      <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,12,0" ToolTip.Tip="Specifies which code notes to display">
+        <TextBlock Classes="label" Text="Filter" />
+        <ComboBox Classes="option" Width="140" ItemsSource="{Binding CodeNoteFilters}"
+                  SelectedValue="{Binding SelectedCodeNotesFilter}" SelectedValueBinding="{Binding Id}" DisplayMemberBinding="{Binding Label}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="0,0,12,0" ToolTip.Tip="Specifies when to dump code note information for displayed code notes">
+        <TextBlock Classes="label" Text="Dump Notes" />
+        <ComboBox Classes="option" Width="140" ItemsSource="{Binding NoteDumps}"
+                  SelectedValue="{Binding SelectedNoteDump}" SelectedValueBinding="{Binding Id}" DisplayMemberBinding="{Binding Label}" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" ToolTip.Tip="Specifies how to format generated function names">
+        <TextBlock Classes="label" Text="Function Names" />
+        <ComboBox Classes="option" Width="110" ItemsSource="{Binding NameStyles}"
+                  SelectedValue="{Binding SelectedNameStyle}" SelectedValueBinding="{Binding Id}" DisplayMemberBinding="{Binding Label}" />
+      </StackPanel>
+      <Button Grid.Column="4" Classes="accent" MinWidth="90" Content="_Create" Command="{Binding OkCommand}"
+              IsEnabled="{Binding IsGameLoaded}" ToolTip.Tip="Creates a new script file with the current settings" />
+    </Grid>
+  </Grid>
+</UserControl>

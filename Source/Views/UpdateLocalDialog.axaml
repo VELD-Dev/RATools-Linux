@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:RATools.Views"
+             x:Class="RATools.Views.UpdateLocalDialog"
+             Width="440" Height="540">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+    <Grid Classes="listHeader" ColumnDefinitions="*,64,64" Margin="10,0,10,4">
+      <TextBlock Text="Asset" VerticalAlignment="Bottom" />
+      <HyperlinkButton Grid.Column="1" Classes="inline" HorizontalAlignment="Center" FontSize="12"
+                       Content="Update" Command="{Binding ToggleSelectedForUpdateCommand}" ToolTip.Tip="Toggle all" />
+      <HyperlinkButton Grid.Column="2" Classes="inline" HorizontalAlignment="Center" FontSize="12"
+                       Content="Delete" Command="{Binding ToggleSelectedForDeleteCommand}" ToolTip.Tip="Toggle all" />
+    </Grid>
+
+    <Border Grid.Row="1" Classes="card" Padding="0">
+      <ListBox ItemsSource="{Binding Assets}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid ColumnDefinitions="20,*,64,64">
+              <Image Width="14" Height="14" VerticalAlignment="Center"
+                     Source="{Binding Asset.ViewerImage, Converter={x:Static views:Converters.Image}}"
+                     ToolTip.Tip="{Binding Asset.ViewerType}" />
+              <TextBlock Grid.Column="1" Margin="4,0" VerticalAlignment="Center" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+              <!-- wrap the check boxes so the tool tip still shows when they're disabled -->
+              <Panel Grid.Column="2" Background="Transparent"
+                     ToolTip.Tip="Already up-to-date" ToolTip.ServiceEnabled="{Binding !CanUpdate}">
+                <CheckBox HorizontalAlignment="Center" MinWidth="0" Padding="0"
+                          IsChecked="{Binding IsUpdated}" IsEnabled="{Binding CanUpdate}" />
+              </Panel>
+              <Panel Grid.Column="3" Background="Transparent"
+                     ToolTip.Tip="Not in local" ToolTip.ServiceEnabled="{Binding !CanDelete}">
+                <CheckBox HorizontalAlignment="Center" MinWidth="0" Padding="0"
+                          IsChecked="{Binding IsDeleted}" IsEnabled="{Binding CanDelete}" />
+              </Panel>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="2,10,2,0">
+      <TextBlock Classes="subtle" VerticalAlignment="Center" Text="File:"
+                 IsVisible="{Binding LocalFiles.Count, Converter={x:Static views:Converters.IsEqual}, ConverterParameter=1}" />
+      <TextBlock Classes="subtle" VerticalAlignment="Center" Text="Files:"
+                 IsVisible="{Binding LocalFiles.Count, Converter={x:Static views:Converters.IsNotEqual}, ConverterParameter=1}" />
+      <ItemsControl ItemsSource="{Binding LocalFiles}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <HyperlinkButton Classes="inline" Content="{Binding FileName}" ToolTip.Tip="{Binding FilePath}"
+                             Command="{Binding $parent[ItemsControl].DataContext.GoToFileCommand}"
+                             CommandParameter="{Binding FilePath}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </Grid>
+</UserControl>

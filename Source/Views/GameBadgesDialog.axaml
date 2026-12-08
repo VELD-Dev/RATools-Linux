@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.GameBadgesDialog"
+             Width="760" Height="560">
+  <Panel>
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*,Auto" Margin="16">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="Game ID" VerticalAlignment="Center" />
+        <TextBox Text="{Binding GameId}" Width="100" TextAlignment="Right" />
+        <Button Classes="accent" Command="{Binding SearchCommand}" Content="Search" IsDefault="True" />
+        <TextBlock Text="View" VerticalAlignment="Center" Margin="24,0,0,0" />
+        <ComboBox Width="120" ItemsSource="{Binding Views}"
+                  SelectedValue="{Binding SelectedView}" SelectedValueBinding="{Binding Id}"
+                  DisplayMemberBinding="{Binding Label}" />
+        <CheckBox IsChecked="{Binding ShowHardcoreBorder}" Content="Hardcore Border" Margin="12,0,0,0" />
+      </StackPanel>
+      <Button Grid.Column="2" Content="Export" Command="{Binding ExportCommand}" CommandParameter="{Binding #badges}" />
+
+      <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="0,12,0,0" CornerRadius="8" ClipToBounds="True" Background="#101012">
+        <ScrollViewer>
+          <ItemsControl x:Name="badges" ItemsSource="{Binding Achievements}" Background="#101012" Padding="8">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border BorderThickness="2"
+                        Classes.hardcore="{Binding $parent[ItemsControl].DataContext.ShowHardcoreBorder}">
+                  <Border.Styles>
+                    <Style Selector="Border.hardcore">
+                      <Setter Property="BorderBrush" Value="#FFD700" />
+                    </Style>
+                  </Border.Styles>
+                  <Image Source="{Binding Badge}"
+                         Width="{Binding $parent[ItemsControl].DataContext.BadgeSize}"
+                         Height="{Binding $parent[ItemsControl].DataContext.BadgeSize}" />
+                  <ToolTip.Tip>
+                    <Grid ColumnDefinitions="Auto,*" Margin="0,2,4,2" MaxWidth="420">
+                      <Image Source="{Binding Badge}" Width="64" Height="64" VerticalAlignment="Top" />
+                      <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Description}" Margin="0,4" FontSize="13" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Grid>
+                  </ToolTip.Tip>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <ContentControl Content="{Binding Progress}" />
+  </Panel>
+</UserControl>

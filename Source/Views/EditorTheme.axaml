@@ -150,6 +150,10 @@
     <Setter Property="CanUserSortColumns" Value="True" />
     <Setter Property="HeadersVisibility" Value="Column" />
   </Style>
+  <Style Selector="TabItem">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="MinHeight" Value="36" />
+  </Style>
   <Style Selector="Border.card > DataGrid">
     <Setter Property="Background" Value="Transparent" />
   </Style>
