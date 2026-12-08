@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
@@ -91,12 +92,16 @@ namespace Jamiras.Controls
         private struct RenderedPiece
         {
             public TextPiece Piece;
-            public FormattedText Text;
+            public int Start;
             public double Left;
             public double Width;
         }
 
         private readonly List<RenderedPiece> _pieces = new List<RenderedPiece>();
+
+        // the whole line is drawn as a single run so every glyph is positioned on the same grid.
+        // drawing each piece separately at fractional offsets makes some of them look blurry.
+        private FormattedText _text;
         private double _lineHeight;
         private double _baseline;
 
@@ -120,6 +125,7 @@ namespace Jamiras.Controls
         private void BuildPieces()
         {
             _pieces.Clear();
+            _text = null;
 
             var typeface = new Typeface(new FontFamily(FontName ?? EditorProperties.DefaultFontName));
             var fontSize = FontSize;
@@ -132,38 +138,47 @@ namespace Jamiras.Controls
             if (pieces == null)
                 return;
 
+            // the editor font is monospaced, so piece positions follow from their column
+            var characterWidth = metrics.WidthIncludingTrailingWhitespace;
+
             // only generate enough pieces to fill any reasonably sized display
-            int columnsRemaining = 400;
-            double left = 0.0;
+            var builder = new StringBuilder();
             foreach (var piece in pieces)
             {
                 if (String.IsNullOrEmpty(piece.Text))
                     continue;
 
-                var text = new FormattedText(piece.Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                    typeface, fontSize, piece.Foreground);
-                var width = text.WidthIncludingTrailingWhitespace;
-                _pieces.Add(new RenderedPiece { Piece = piece, Text = text, Left = left, Width = width });
-                left += width;
+                _pieces.Add(new RenderedPiece
+                {
+                    Piece = piece,
+                    Start = builder.Length,
+                    Left = builder.Length * characterWidth,
+                    Width = piece.Text.Length * characterWidth
+                });
+                builder.Append(piece.Text);
 
-                columnsRemaining -= piece.Text.Length;
-                if (columnsRemaining < 0)
+                if (builder.Length > 400)
                     break;
             }
+
+            if (builder.Length > 0)
+                _text = new FormattedText(builder.ToString(), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, fontSize, null);
         }
 
         /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
+            if (_text == null)
+                return;
+
             var foreground = Foreground;
+            foreach (var piece in _pieces)
+                _text.SetForegroundBrush(piece.Piece.Foreground ?? foreground, piece.Start, piece.Piece.Text.Length);
+
+            context.DrawText(_text, new Point(0, 0));
 
             foreach (var piece in _pieces)
             {
-                if (piece.Piece.Foreground == null)
-                    piece.Text.SetForegroundBrush(foreground);
-
-                context.DrawText(piece.Text, new Point(piece.Left, 0));
-
                 if (piece.Piece.IsError)
                     DrawWavyLine(context, piece.Left, piece.Left + piece.Width, _baseline + 2);
             }

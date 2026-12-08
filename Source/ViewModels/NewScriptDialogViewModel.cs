@@ -732,6 +732,10 @@ namespace RATools.ViewModels
 
         private void UpdateFunctionNames()
         {
+            // nothing to rename until a game is loaded. LoadMemoryItems applies the selected style.
+            if (_memoryAccessors == null)
+                return;
+
             var nameStyle = SelectedNameStyle;
             foreach (var memoryAccessor in _memoryAccessors)
                 memoryAccessor.UpdateAliasFromNote(nameStyle);

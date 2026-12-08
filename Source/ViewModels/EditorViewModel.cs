@@ -271,7 +271,8 @@ namespace RATools.ViewModels
         protected override void OnContentChanged(ContentChangedEventArgs e)
         {
             // create a backup file in a few seconds
-            if (!String.IsNullOrEmpty(_owner.Script.Filename) && _owner.Script.Filename.Contains('\\'))
+            // only for scripts that have been saved to disk (Filename is a path)
+            if (!String.IsNullOrEmpty(_owner.Script.Filename) && _owner.Script.Filename.IndexOfAny(new[] { '\\', '/' }) >= 0)
             {
                 ServiceRepository.Instance.FindService<ITimerService>().Schedule(() =>
                 {

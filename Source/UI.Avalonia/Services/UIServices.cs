@@ -5,6 +5,7 @@ using Jamiras.UI.Services.Impl;
 using System;
 using System.Reflection;
 using Avalonia;
+using Avalonia.Threading;
 using Avalonia.Controls.ApplicationLifetimes;
 using Jamiras.ViewModels;
 
@@ -36,6 +37,13 @@ namespace Jamiras.Services
             var dispatcher = new ExceptionDispatcher();
             repository.RegisterInstance<IExceptionDispatcher>(dispatcher);
             dispatcher.SetExceptionHandler(DefaultExceptionHandler);
+
+            // report exceptions thrown on the UI thread (event handlers, bindings) and keep running, like
+            // WPF's Application.DispatcherUnhandledException. without this, they terminate the process.
+            Dispatcher.UIThread.UnhandledException += (o, e) =>
+            {
+                e.Handled = !dispatcher.TryHandleException(e.Exception);
+            };
 
             repository.RegisterService(typeof(BackgroundWorkerService));
             repository.RegisterService(typeof(ClipboardService));

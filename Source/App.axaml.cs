@@ -16,6 +16,7 @@ namespace RATools
         public override void OnFrameworkInitializationCompleted()
         {
             ThemeResources.Attach(this);
+            Jamiras.Controls.TextRendering.UseCrispText();
 
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
                 desktop.MainWindow = new MainWindow();
