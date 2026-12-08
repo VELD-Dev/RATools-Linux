@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 
 namespace Jamiras.Controls
 {
@@ -20,6 +21,8 @@ namespace Jamiras.Controls
         {
             DoubleClickCommandProperty.Changed.AddClassHandler<InputElement>(OnDoubleClickCommandChanged);
             FileDropCommandProperty.Changed.AddClassHandler<InputElement>(OnFileDropCommandChanged);
+            FocusIfTrueProperty.Changed.AddClassHandler<InputElement>(OnFocusIfTrueChanged);
+            SelectAllOnFocusProperty.Changed.AddClassHandler<TextBox>(OnSelectAllOnFocusChanged);
         }
 
         /// <summary>
@@ -157,6 +160,104 @@ namespace Jamiras.Controls
                 command.Execute(files);
                 e.Handled = true;
             }
+        }
+
+        /// <summary>
+        /// Property that focuses the element when set to <c>true</c>, then resets itself to <c>false</c>.
+        /// </summary>
+        public static readonly AttachedProperty<bool> FocusIfTrueProperty =
+            AvaloniaProperty.RegisterAttached<CommandBinding, InputElement, bool>("FocusIfTrue", defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
+
+        /// <summary>
+        /// Gets whether focus is requested for the provided element.
+        /// </summary>
+        public static bool GetFocusIfTrue(InputElement target)
+        {
+            return target.GetValue(FocusIfTrueProperty);
+        }
+
+        /// <summary>
+        /// Sets whether focus is requested for the provided element.
+        /// </summary>
+        public static void SetFocusIfTrue(InputElement target, bool value)
+        {
+            target.SetValue(FocusIfTrueProperty, value);
+        }
+
+        private static void OnFocusIfTrueChanged(InputElement element, AvaloniaPropertyChangedEventArgs e)
+        {
+            if (!(bool)e.NewValue)
+                return;
+
+            if (element is Control control && !control.IsLoaded)
+            {
+                control.Loaded += OnFocusRequestedElementLoaded;
+                return;
+            }
+
+            element.Focus();
+
+            // reset asynchronously so the change propagates back to the source
+            Dispatcher.UIThread.Post(() => SetFocusIfTrue(element, false));
+        }
+
+        private static void OnFocusRequestedElementLoaded(object sender, RoutedEventArgs e)
+        {
+            var control = (Control)sender;
+            control.Loaded -= OnFocusRequestedElementLoaded;
+
+            if (GetFocusIfTrue(control))
+            {
+                control.Focus();
+                SetFocusIfTrue(control, false);
+            }
+        }
+
+        /// <summary>
+        /// Property that selects all of the text in a <see cref="TextBox"/> when it gets focus.
+        /// </summary>
+        public static readonly AttachedProperty<bool> SelectAllOnFocusProperty =
+            AvaloniaProperty.RegisterAttached<CommandBinding, TextBox, bool>("SelectAllOnFocus");
+
+        /// <summary>
+        /// Gets whether all text should be selected when the provided text box gets focus.
+        /// </summary>
+        public static bool GetSelectAllOnFocus(TextBox target)
+        {
+            return target.GetValue(SelectAllOnFocusProperty);
+        }
+
+        /// <summary>
+        /// Sets whether all text should be selected when the provided text box gets focus.
+        /// </summary>
+        public static void SetSelectAllOnFocus(TextBox target, bool value)
+        {
+            target.SetValue(SelectAllOnFocusProperty, value);
+        }
+
+        private static void OnSelectAllOnFocusChanged(TextBox textBox, AvaloniaPropertyChangedEventArgs e)
+        {
+            if ((bool)e.NewValue)
+            {
+                textBox.GotFocus += TextBox_SelectAllOnFocus;
+                if (textBox.IsKeyboardFocusWithin)
+                    SelectAll(textBox);
+            }
+            else
+            {
+                textBox.GotFocus -= TextBox_SelectAllOnFocus;
+            }
+        }
+
+        private static void TextBox_SelectAllOnFocus(object sender, FocusChangedEventArgs e)
+        {
+            SelectAll((TextBox)sender);
+        }
+
+        private static void SelectAll(TextBox textBox)
+        {
+            // wait for the focus change to finish, or the click that caused it will clear the selection
+            Dispatcher.UIThread.Post(textBox.SelectAll, DispatcherPriority.Background);
         }
     }
 }

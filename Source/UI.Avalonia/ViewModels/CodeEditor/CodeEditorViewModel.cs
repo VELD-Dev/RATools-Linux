@@ -253,7 +253,7 @@ namespace Jamiras.ViewModels.CodeEditor
                 builder.Append(enumerator.Current.Text);
                 while (enumerator.MoveNext())
                 {
-                    builder.AppendLine();
+                    builder.Append("\r\n");
                     builder.Append(enumerator.Current.Text);
                 }
             }
@@ -679,9 +679,9 @@ namespace Jamiras.ViewModels.CodeEditor
             internal set { SetValue(VisibleLinesProperty, value); }
         }
 
-        internal bool HandleKey(Key key, KeyModifiers modifiers)
+        internal bool HandleKey(Key key, KeyModifiers modifiers, string keySymbol = null)
         {
-            var e = new KeyPressedEventArgs(key, modifiers);
+            var e = new KeyPressedEventArgs(key, modifiers, keySymbol);
             OnKeyPressed(e);
             return e.Handled;
         }

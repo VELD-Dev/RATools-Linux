@@ -1,0 +1,201 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Jamiras.Controls"
+             xmlns:toolwindows="using:Jamiras.ViewModels.CodeEditor.ToolWindows"
+             x:Class="Jamiras.Controls.CodeEditorView"
+             Focusable="True"
+             IsTabStop="True"
+             FocusAdorner="{x:Null}"
+             controls:CommandBinding.FocusIfTrue="{Binding IsFocusRequested}">
+  <UserControl.Styles>
+    <Style Selector="Border.caret">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="controls|CodeEditorView:focus Border.caret">
+      <Setter Property="IsVisible" Value="True" />
+      <Style.Animations>
+        <Animation Duration="0:0:1" IterationCount="Infinite">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="45%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="55%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+          <KeyFrame Cue="95%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <Style Selector="Border.toolWindow TextBox">
+      <Setter Property="MinHeight" Value="28" />
+      <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <Style Selector="Button.toolWindowButton">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="2,0,0,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.toolWindowButton PathIcon">
+      <Setter Property="Width" Value="12" />
+      <Setter Property="Height" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.matchCount">
+      <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="toolwindows:GotoLineToolWindowViewModel">
+      <TextBox Text="{Binding LineNumber.Text}" MaxLength="{Binding LineNumber.MaxLength}"
+               PlaceholderText="Line number"
+               controls:CommandBinding.SelectAllOnFocus="True"
+               controls:CommandBinding.FocusIfTrue="{Binding ShouldFocusLineNumber}" />
+    </DataTemplate>
+
+    <DataTemplate DataType="toolwindows:ReplaceToolWindowViewModel">
+      <Grid Width="320" ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,6,Auto">
+        <TextBox Text="{Binding SearchText.Text}" MaxLength="{Binding SearchText.MaxLength}"
+                 PlaceholderText="Find"
+                 controls:CommandBinding.SelectAllOnFocus="True"
+                 controls:CommandBinding.FocusIfTrue="{Binding ShouldFocusSearchText}" />
+        <TextBlock Classes="matchCount">
+          <TextBlock.Text>
+            <MultiBinding StringFormat="{}{0}/{1}">
+              <Binding Path="Index" />
+              <Binding Path="MatchCount" />
+            </MultiBinding>
+          </TextBlock.Text>
+        </TextBlock>
+        <Button Grid.Column="1" Classes="toolWindowButton" Command="{Binding FindPreviousCommand}" ToolTip.Tip="Find Previous">
+          <PathIcon Data="M9,1 L3,6 L9,11 Z" />
+        </Button>
+        <Button Grid.Column="2" Classes="toolWindowButton" Command="{Binding FindNextCommand}" ToolTip.Tip="Find Next">
+          <PathIcon Data="M3,1 L9,6 L3,11 Z" />
+        </Button>
+
+        <TextBox Grid.Row="2" Text="{Binding ReplaceText.Text}" MaxLength="{Binding ReplaceText.MaxLength}"
+                 PlaceholderText="Replace"
+                 controls:CommandBinding.SelectAllOnFocus="True" />
+        <Button Grid.Row="2" Grid.Column="1" Classes="toolWindowButton" Command="{Binding ReplaceCommand}" ToolTip.Tip="Replace">
+          <PathIcon Data="M1,2 H8 V0 L12,3.5 L8,7 V5 H1 Z M1,9 H11 V11 H1 Z" />
+        </Button>
+        <Button Grid.Row="2" Grid.Column="2" Classes="toolWindowButton" Command="{Binding ReplaceAllCommand}" ToolTip.Tip="Replace All">
+          <PathIcon Data="M1,1 H8 V-1 L12,2.5 L8,6 V4 H1 Z M1,7 H11 V8.5 H1 Z M1,10 H11 V11.5 H1 Z" />
+        </Button>
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="toolwindows:FindToolWindowViewModel">
+      <Grid Width="320" ColumnDefinitions="*,Auto,Auto">
+        <TextBox Text="{Binding SearchText.Text}" MaxLength="{Binding SearchText.MaxLength}"
+                 PlaceholderText="Find"
+                 controls:CommandBinding.SelectAllOnFocus="True"
+                 controls:CommandBinding.FocusIfTrue="{Binding ShouldFocusSearchText}" />
+        <TextBlock Classes="matchCount">
+          <TextBlock.Text>
+            <MultiBinding StringFormat="{}{0}/{1}">
+              <Binding Path="Index" />
+              <Binding Path="MatchCount" />
+            </MultiBinding>
+          </TextBlock.Text>
+        </TextBlock>
+        <Button Grid.Column="1" Classes="toolWindowButton" Command="{Binding FindPreviousCommand}" ToolTip.Tip="Find Previous">
+          <PathIcon Data="M9,1 L3,6 L9,11 Z" />
+        </Button>
+        <Button Grid.Column="2" Classes="toolWindowButton" Command="{Binding FindNextCommand}" ToolTip.Tip="Find Next">
+          <PathIcon Data="M3,1 L9,6 L3,11 Z" />
+        </Button>
+      </Grid>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Border BorderBrush="{DynamicResource JamirasCardBorderBrush}" BorderThickness="1"
+          CornerRadius="{DynamicResource ControlCornerRadius}" ClipToBounds="True">
+    <Grid x:Name="editorGrid" ColumnDefinitions="Auto,*" Background="{Binding Resources.Background.Brush}" Cursor="IBeam">
+
+      <!-- line numbers -->
+      <ScrollViewer x:Name="lineNumbersScrollViewer" Focusable="False" Cursor="Arrow"
+                    VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl x:Name="lineNumbers" ItemsSource="{Binding Lines}" IsTabStop="False"
+                      Width="{Binding LineNumberColumnWidth}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Line}" Height="{Binding Resources.CharacterHeight}"
+                         FontFamily="{Binding Resources.FontName, Mode=OneTime, Converter={x:Static controls:CodeEditorTextBlock.ToFontFamily}}"
+                         FontSize="{Binding Resources.FontSize, Mode=OneTime}"
+                         Foreground="{Binding Resources.LineNumber.Brush}"
+                         Margin="0,0,8,0" HorizontalAlignment="Right" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <Border BorderThickness="0,0,1,0" IsHitTestVisible="False" Opacity="0.5"
+              BorderBrush="{Binding Resources.LineNumber.Brush}" HorizontalAlignment="Right" />
+
+      <!-- lines -->
+      <ScrollViewer Grid.Column="1" x:Name="linesScrollViewer" Focusable="False"
+                    VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="lines" ItemsSource="{Binding Lines}" IsTabStop="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Panel Height="{Binding Resources.CharacterHeight}" Margin="4,0,0,0">
+                <Border Background="{Binding Resources.Selection.Brush}" HorizontalAlignment="Left"
+                        Margin="{Binding SelectionLocation}" Width="{Binding SelectionWidth}" />
+                <controls:CodeEditorTextBlock HorizontalAlignment="Left"
+                                              FontName="{Binding Resources.FontName, Mode=OneTime}"
+                                              FontSize="{Binding Resources.FontSize, Mode=OneTime}"
+                                              Foreground="{Binding Resources.Foreground.Brush}"
+                                              TextPieces="{Binding TextPieces}" />
+                <Panel HorizontalAlignment="Left" Margin="{Binding CursorLocation}"
+                       IsVisible="{Binding CursorColumn, Converter={x:Static controls:CodeEditorView.IsNonZero}}">
+                  <Border Classes="caret" Width="2" Background="{Binding Resources.Foreground.Brush}" />
+                </Panel>
+              </Panel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <!-- tool window -->
+      <Border x:Name="toolWindow" Classes="toolWindow" Grid.ColumnSpan="2" Cursor="Arrow"
+              HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,24,0" MinWidth="220"
+              Background="{DynamicResource JamirasCardBrush}"
+              BorderBrush="{DynamicResource JamirasCardBorderBrush}" BorderThickness="1"
+              CornerRadius="{DynamicResource OverlayCornerRadius}"
+              BoxShadow="0 4 16 0 #40000000"
+              IsVisible="{Binding IsToolWindowVisible}">
+        <StackPanel Margin="10,6,10,10" Spacing="6">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding ToolWindow.Caption}" FontSize="12" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Foreground="{DynamicResource JamirasSubtleTextBrush}" />
+            <Button Grid.Column="1" Classes="toolWindowButton" Width="22" Height="22"
+                    Command="{Binding ToolWindow.CloseCommand}" ToolTip.Tip="Close">
+              <PathIcon Width="9" Height="9"
+                        Data="M2,1 L5,4 L6,4 L9,1 L10,2 L7,5 L7,6 L10,9 L9,10 L6,7 L5,7 L2,10 L1,9 L4,6 L4,5 L1,2 Z" />
+            </Button>
+          </Grid>
+          <ContentControl Content="{Binding ToolWindow}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

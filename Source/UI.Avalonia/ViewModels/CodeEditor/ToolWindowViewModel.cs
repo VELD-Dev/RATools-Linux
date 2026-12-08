@@ -54,9 +54,9 @@ namespace Jamiras.ViewModels.CodeEditor
             Owner.CloseToolWindow();
         }
 
-        internal bool HandleKey(Key key, KeyModifiers modifiers)
+        internal bool HandleKey(Key key, KeyModifiers modifiers, string keySymbol = null)
         {
-            var e = new KeyPressedEventArgs(key, modifiers);
+            var e = new KeyPressedEventArgs(key, modifiers, keySymbol);
             OnKeyPressed(e);
             return e.Handled;
         }

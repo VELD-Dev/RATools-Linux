@@ -24,7 +24,12 @@ namespace Jamiras.ViewModels.CodeEditor
         /// <summary>
         /// <see cref="ModelProperty"/> for <see cref="FontName"/>.
         /// </summary>
-        public static readonly ModelProperty FontNameProperty = ModelProperty.Register(typeof(EditorProperties), "FontName", typeof(string), "Consolas");
+        public static readonly ModelProperty FontNameProperty = ModelProperty.Register(typeof(EditorProperties), "FontName", typeof(string), DefaultFontName);
+
+        /// <summary>
+        /// The default editor font: the first monospace font available on the current platform.
+        /// </summary>
+        public const string DefaultFontName = "Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, Liberation Mono, monospace";
 
         /// <summary>
         /// Gets or sets the name of the font.
