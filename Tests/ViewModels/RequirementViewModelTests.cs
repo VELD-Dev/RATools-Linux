@@ -6,6 +6,7 @@ using RATools.Parser;
 using RATools.Parser.Expressions.Trigger;
 using RATools.Services;
 using RATools.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -66,7 +67,8 @@ namespace RATools.Tests.ViewModels
             var requirement = builder.ToAchievement().CoreRequirements.First();
             var vmRequirement = new RequirementViewModel(requirement, NumberFormat.Decimal, notes, null);
 
-            Assert.That(vmRequirement.Notes, Is.EqualTo(expectedNote));
+            // notes for multiple addresses are joined with the platform line ending
+            Assert.That(vmRequirement.Notes, Is.EqualTo(expectedNote?.Replace("\r\n", Environment.NewLine)));
 
             if (expectedShortNote != null)
             {

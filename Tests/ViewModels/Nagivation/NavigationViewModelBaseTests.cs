@@ -25,7 +25,7 @@ namespace RATools.Tests.ViewModels.Nagivation
         {
             var harness = new NavigationViewModelHarness();
             Assert.That(harness.ImageName, Is.Null);
-            Assert.That(harness.ImageResourcePath, Is.EqualTo("/RATools;component/Resources/.png"));
+            Assert.That(harness.ImageResourcePath, Is.EqualTo("avares://RATools/Resources/.png"));
             Assert.That(harness.ImageTooltip, Is.Null);
 
             Assert.That(harness.Label, Is.EqualTo(""));
@@ -43,7 +43,7 @@ namespace RATools.Tests.ViewModels.Nagivation
         {
             var harness = new NavigationViewModelHarness();
             Assert.That(harness.ImageName, Is.Null);
-            Assert.That(harness.ImageResourcePath, Is.EqualTo("/RATools;component/Resources/.png"));
+            Assert.That(harness.ImageResourcePath, Is.EqualTo("avares://RATools/Resources/.png"));
             Assert.That(harness.ImageTooltip, Is.Null);
 
             var changedProperties = new List<string>();
@@ -52,7 +52,7 @@ namespace RATools.Tests.ViewModels.Nagivation
             harness.ImageName = "test";
 
             Assert.That(harness.ImageName, Is.EqualTo("test"));
-            Assert.That(harness.ImageResourcePath, Is.EqualTo("/RATools;component/Resources/test.png"));
+            Assert.That(harness.ImageResourcePath, Is.EqualTo("avares://RATools/Resources/test.png"));
             Assert.That(harness.ImageTooltip, Is.Null);
 
             Assert.That(changedProperties,

@@ -41,7 +41,7 @@ namespace RATools.Tests.ViewModels.Nagivation
             var harness = new AchievementsFolderNavigationViewModel(game, set);
 
             Assert.That(harness.ImageName, Is.EqualTo("folder"));
-            Assert.That(harness.ImageResourcePath, Is.EqualTo("/RATools;component/Resources/folder.png"));
+            Assert.That(harness.ImageResourcePath, Is.EqualTo("avares://RATools/Resources/folder.png"));
             Assert.That(harness.ImageTooltip, Is.EqualTo("Folder"));
 
             Assert.That(harness.Label, Is.EqualTo("Achievements"));

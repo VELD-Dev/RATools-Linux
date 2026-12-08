@@ -21,7 +21,7 @@ namespace RATools.Tests.ViewModels.Nagivation
             var achievement = new AchievementViewModel(game);
             var harness = new AchievementNavigationViewModel(achievement);
             Assert.That(harness.ImageName, Is.EqualTo("achievement"));
-            Assert.That(harness.ImageResourcePath, Is.EqualTo("/RATools;component/Resources/achievement.png"));
+            Assert.That(harness.ImageResourcePath, Is.EqualTo("avares://RATools/Resources/achievement.png"));
             Assert.That(harness.ImageTooltip, Is.EqualTo("Achievement"));
 
             Assert.That(harness.Label, Is.EqualTo(""));
@@ -82,12 +82,12 @@ namespace RATools.Tests.ViewModels.Nagivation
             harness.PropertyChanged += (o, e) => changedProperties.Add(e.PropertyName);
 
             Assert.That(harness.AchievementType, Is.EqualTo(AchievementType.Progression));
-            Assert.That(harness.TypeImage, Is.EqualTo("/RATools;component/Resources/progression.png"));
+            Assert.That(harness.TypeImage, Is.EqualTo("avares://RATools/Resources/progression.png"));
 
             achievement.Type = AchievementType.WinCondition;
             achievementViewModel.Refresh(); // force sync
             Assert.That(harness.AchievementType, Is.EqualTo(AchievementType.WinCondition));
-            Assert.That(harness.TypeImage, Is.EqualTo("/RATools;component/Resources/win-condition.png"));
+            Assert.That(harness.TypeImage, Is.EqualTo("avares://RATools/Resources/win-condition.png"));
             Assert.That(changedProperties, Has.Member("AchievementType").And.Member("TypeImage").And.Count.EqualTo(2));
         }
     }

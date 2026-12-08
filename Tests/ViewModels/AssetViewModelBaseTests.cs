@@ -108,7 +108,7 @@ namespace RATools.Tests.ViewModels
             Assert.That(vmAsset.Triggers.Count(), Is.EqualTo(0));
             Assert.That(vmAsset.TriggerSource, Is.EqualTo("Generated"));
             Assert.That(vmAsset.UpdateLocalCommand, Is.InstanceOf<DisabledCommand>());
-            Assert.That(vmAsset.ViewerImage, Is.EqualTo("/RATools;component/Resources/test.png"));
+            Assert.That(vmAsset.ViewerImage, Is.EqualTo("avares://RATools/Resources/test.png"));
             Assert.That(vmAsset.ViewerType, Is.EqualTo("Test"));
         }
 

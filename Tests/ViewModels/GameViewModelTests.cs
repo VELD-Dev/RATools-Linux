@@ -135,7 +135,7 @@ namespace RATools.Tests.ViewModels
                 "{\"User\":\"Joe\",\"Address\":\"0x000124\",\"Note\":\"Test2\"}," +
                 "{\"User\":\"Joe\",\"Address\":\"0x000125\",\"Note\":\"Test3\"}," +
                 "{\"User\":\"Joe\",\"Address\":\"0x0001AF\",\"Note\":\"Test4\"}]";
-            mockFileSystemService.Setup(f => f.OpenFile("C:\\Emulator\\RACache\\Data\\1234-Notes.json", OpenFileMode.Read))
+            mockFileSystemService.Setup(f => f.OpenFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234-Notes.json"), OpenFileMode.Read))
                 .Returns(new MemoryStream(Encoding.UTF8.GetBytes(mockNotes)));
             var vmGame = new GameViewModelHarness(1234, "Title", mockFileSystemService.Object);
             vmGame.AssociateRACacheDirectory("C:\\Emulator\\RACache\\Data");
@@ -154,7 +154,7 @@ namespace RATools.Tests.ViewModels
         {
             var mockFileSystemService = new Mock<IFileSystemService>();
             string mockNotes = "[]";
-            mockFileSystemService.Setup(f => f.OpenFile("C:\\Emulator\\RACache\\Data\\1234-Notes.json", OpenFileMode.Read))
+            mockFileSystemService.Setup(f => f.OpenFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234-Notes.json"), OpenFileMode.Read))
                 .Returns(new MemoryStream(Encoding.UTF8.GetBytes(mockNotes)));
             var vmGame = new GameViewModelHarness(1234, "Title", mockFileSystemService.Object);
             vmGame.AssociateRACacheDirectory("C:\\Emulator\\RACache\\Data");
@@ -185,7 +185,7 @@ namespace RATools.Tests.ViewModels
                 "{\"User\":\"Joe\",\"Address\":\"0x000124\",\"Note\":\"\"}," + // deleted note is returned as empty string
                 "{\"User\":\"Joe\",\"Address\":\"0x000125\",\"Note\":\"''\"}," + // ancient bug set empty notes to two single quotes
                 "{\"User\":\"Joe\",\"Address\":\"0x0001AF\",\"Note\":\"Test4\"}]";
-            mockFileSystemService.Setup(f => f.OpenFile("C:\\Emulator\\RACache\\Data\\1234-Notes.json", OpenFileMode.Read))
+            mockFileSystemService.Setup(f => f.OpenFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234-Notes.json"), OpenFileMode.Read))
                 .Returns(new MemoryStream(Encoding.UTF8.GetBytes(mockNotes)));
             var vmGame = new GameViewModelHarness(1234, "Title", mockFileSystemService.Object);
             vmGame.AssociateRACacheDirectory("C:\\Emulator\\RACache\\Data");
@@ -314,8 +314,8 @@ namespace RATools.Tests.ViewModels
                 "{\"ID\":234,\"MemAddr\":\"2=3\",\"Title\":\"Ach234\",\"Description\":\"Desc234\"," +
                  "\"Points\":3,\"Modified\":1625805853,\"Created\":1625508215,\"BadgeName\":\"5555\",\"Flags\":5}" +
               "]}";
-            mockFileSystemService.Setup(f => f.FileExists("C:\\Emulator\\RACache\\Data\\1234.json")).Returns(true);
-            mockFileSystemService.Setup(f => f.OpenFile("C:\\Emulator\\RACache\\Data\\1234.json", OpenFileMode.Read))
+            mockFileSystemService.Setup(f => f.FileExists(Path.Combine("C:\\Emulator\\RACache\\Data", "1234.json"))).Returns(true);
+            mockFileSystemService.Setup(f => f.OpenFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234.json"), OpenFileMode.Read))
                 .Returns(new MemoryStream(Encoding.UTF8.GetBytes(mockPublished)));
             var vmGame = new GameViewModelHarness(1234, "Title", mockFileSystemService.Object);
             vmGame.AssociateRACacheDirectory("C:\\Emulator\\RACache\\Data");
@@ -360,15 +360,15 @@ namespace RATools.Tests.ViewModels
 
             var mockFileSystemService = new Mock<IFileSystemService>();
             string mockPublished = "{\"ID\":1234,\"Title\":\"GameTitle\",\"Achievements\":[]}";
-            mockFileSystemService.Setup(f => f.OpenFile("C:\\Emulator\\RACache\\Data\\1234.json", OpenFileMode.Read))
+            mockFileSystemService.Setup(f => f.OpenFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234.json"), OpenFileMode.Read))
                 .Returns(new MemoryStream(Encoding.UTF8.GetBytes(mockPublished)));
 
-            mockFileSystemService.Setup(f => f.FileExists("C:\\Emulator\\RACache\\Data\\1234-User.txt")).Returns(true);
-            mockFileSystemService.Setup(f => f.OpenFile("C:\\Emulator\\RACache\\Data\\1234-User.txt", OpenFileMode.Read))
+            mockFileSystemService.Setup(f => f.FileExists(Path.Combine("C:\\Emulator\\RACache\\Data", "1234-User.txt"))).Returns(true);
+            mockFileSystemService.Setup(f => f.OpenFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234-User.txt"), OpenFileMode.Read))
                 .Returns(new MemoryStream(Encoding.UTF8.GetBytes(mockLocalContents)));
 
             var memoryStream = new MemoryStream();
-            mockFileSystemService.Setup(f => f.CreateFile("C:\\Emulator\\RACache\\Data\\1234-User.txt"))
+            mockFileSystemService.Setup(f => f.CreateFile(Path.Combine("C:\\Emulator\\RACache\\Data", "1234-User.txt")))
                 .Returns(memoryStream);
 
             var vmGame = new GameViewModelHarness(1234, "Title", mockFileSystemService.Object, mockSettings.Object)
