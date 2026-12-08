@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:RATools.Views"
+             x:Class="RATools.Views.ConditionsAnalyzerDialog"
+             Width="980" Height="700">
+  <Panel>
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16">
+      <views:GameDataSnapshot DataContext="{Binding Snapshot}" />
+
+      <WrapPanel Grid.Row="1" Margin="0,12,0,0">
+        <WrapPanel.Styles>
+          <Style Selector="CheckBox">
+            <Setter Property="Margin" Value="0,0,16,0" />
+          </Style>
+        </WrapPanel.Styles>
+        <TextBlock Text="Scan:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,12,0" />
+        <CheckBox Content="Promoted Achievements" IsChecked="{Binding IsPromotedAchievementsScanned}" />
+        <CheckBox Content="Unpromoted Achievements" IsChecked="{Binding IsUnpromotedAchievementsScanned}" />
+        <CheckBox Content="Rich Presence" IsChecked="{Binding IsRichPresenceScanned}" />
+        <CheckBox Content="Leaderboard Start" IsChecked="{Binding IsLeaderboardStartScanned}" />
+        <CheckBox Content="Leaderboard Submit" IsChecked="{Binding IsLeaderboardSubmitScanned}" />
+        <CheckBox Content="Leaderboard Cancel" IsChecked="{Binding IsLeaderboardCancelScanned}" />
+      </WrapPanel>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+        <ContentControl Content="{Binding NumConditions}" />
+        <ContentControl Content="{Binding NumAltGroups}" />
+      </StackPanel>
+
+      <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,4,0,8">
+        <WrapPanel>
+          <WrapPanel.Styles>
+            <Style Selector="ContentControl">
+              <Setter Property="Margin" Value="0,0,8,0" />
+            </Style>
+          </WrapPanel.Styles>
+          <ContentControl Content="{Binding Flag}" />
+          <ContentControl Content="{Binding SourceType}" />
+          <ContentControl Content="{Binding SourceValue}" />
+          <ContentControl Content="{Binding Comparison}" />
+          <ContentControl Content="{Binding TargetType}" />
+          <ContentControl Content="{Binding TargetValue}" />
+          <ContentControl Content="{Binding HitCount}" />
+        </WrapPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+          <TextBlock VerticalAlignment="Center" Margin="0,0,8,0">
+            <Run Text="Results: " /><Run FontWeight="SemiBold" Text="{Binding Results.Count}" />
+          </TextBlock>
+          <Button Classes="accent" Content="Search" Command="{Binding SearchCommand}" IsDefault="True" />
+          <Button Content="Export" Command="{Binding ExportCommand}" />
+        </StackPanel>
+      </Grid>
+
+      <Border Grid.Row="4" Classes="card" Padding="0">
+        <DataGrid ItemsSource="{Binding Results}">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="Game" Width="220" SortMemberPath="GameName">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding GameName}"
+                                   Command="{Binding $parent[DataGrid].DataContext.OpenGameCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="Item" Width="240" SortMemberPath="ItemName">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding ItemName}"
+                                   Command="{Binding $parent[DataGrid].DataContext.OpenItemCommand}" CommandParameter="{Binding}"
+                                   FontStyle="{Binding IsUnpromoted, Converter={x:Static views:Converters.ItalicIfTrue}}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Details" Width="*" Binding="{Binding Details}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+
+    <ContentControl Content="{Binding Progress}" />
+  </Panel>
+</UserControl>

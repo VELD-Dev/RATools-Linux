@@ -1,10 +1,7 @@
-﻿using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace RATools.Views
 {
-    /// <summary>
-    /// Interaction logic for ConditionsAnalyzerDialog.xaml
-    /// </summary>
     public partial class ConditionsAnalyzerDialog : UserControl
     {
         public ConditionsAnalyzerDialog()

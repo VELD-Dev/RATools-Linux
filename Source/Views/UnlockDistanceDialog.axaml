@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.UnlockDistanceDialog"
+             Width="640" Height="560">
+  <Panel>
+    <Grid RowDefinitions="Auto,Auto,*" Margin="16">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <ContentControl Content="{Binding FirstAchievementId}" Width="130" />
+        <ContentControl Content="{Binding SecondAchievementId}" Width="130" />
+        <ContentControl Content="{Binding ComparisonType}" Width="170" />
+        <Button Classes="accent" VerticalAlignment="Bottom" Margin="0,0,0,4" Content="Analyze" Command="{Binding SearchCommand}" IsDefault="True" />
+      </StackPanel>
+      <TextBlock Grid.Row="1" Classes="subtle" Margin="0,6" Text="{Binding SummaryText}" />
+      <Border Grid.Row="2" Classes="card" Padding="0">
+        <DataGrid ItemsSource="{Binding Unlocks}">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="User" Width="*" SortMemberPath="User">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding User}"
+                                   Command="{Binding $parent[DataGrid].DataContext.ShowUserUnlocksCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="Distance" Width="90" SortMemberPath="Distance">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock Margin="8,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding FormattedDistance}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="{Binding $parent[DataGrid].DataContext.FirstAchievementName}" Width="150" SortMemberPath="FirstUnlock">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock Margin="8,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding FormattedFirstUnlock}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="{Binding $parent[DataGrid].DataContext.SecondAchievementName}" Width="150" SortMemberPath="SecondUnlock">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock Margin="8,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding FormattedSecondUnlock}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+
+    <ContentControl Content="{Binding Progress}" />
+  </Panel>
+</UserControl>

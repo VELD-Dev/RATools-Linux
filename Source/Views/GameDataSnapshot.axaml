@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.GameDataSnapshot">
+  <!-- summary of the locally cached data for all games (DataContext is a GameDataSnapshotViewModel) -->
+  <Border Classes="card">
+    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+      <Grid.Styles>
+        <Style Selector="TextBlock">
+          <Setter Property="Margin" Value="0,1" />
+        </Style>
+        <Style Selector="Run.detail">
+          <Setter Property="FontSize" Value="11" />
+          <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />
+        </Style>
+      </Grid.Styles>
+      <TextBlock Grid.ColumnSpan="3" Classes="headline" Margin="0,0,0,6" Text="Game Data Snapshot" />
+
+      <TextBlock Grid.Row="1" Text="Games:" />
+      <TextBlock Grid.Row="1" Grid.Column="1" Margin="12,1" FontWeight="SemiBold" Text="{Binding GameCount}" />
+      <TextBlock Grid.Row="2" Text="Achievements:" />
+      <TextBlock Grid.Row="2" Grid.Column="1" Margin="12,1">
+        <Run FontWeight="SemiBold" Text="{Binding AchievementCount}" />
+        <Run Classes="detail" Text="(" /><Run Classes="detail" Text="{Binding AchievementGameCount}" /><Run Classes="detail" Text=" games with achievements)" />
+      </TextBlock>
+      <TextBlock Grid.Row="3" Text="Leaderboards:" />
+      <TextBlock Grid.Row="3" Grid.Column="1" Margin="12,1">
+        <Run FontWeight="SemiBold" Text="{Binding LeaderboardCount}" />
+        <Run Classes="detail" Text="(" /><Run Classes="detail" Text="{Binding LeaderboardGameCount}" /><Run Classes="detail" Text=" games with leaderboards)" />
+      </TextBlock>
+      <TextBlock Grid.Row="4" Text="Rich Presences:" />
+      <TextBlock Grid.Row="4" Grid.Column="1" Margin="12,1">
+        <Run FontWeight="SemiBold" Text="{Binding RichPresenceCount}" />
+        <Run Classes="detail" Text="(" /><Run Classes="detail" Text="{Binding StaticRichPresenceCount}" /><Run Classes="detail" Text=" static)" />
+      </TextBlock>
+      <TextBlock Grid.Row="5" Text="Authors:" />
+      <TextBlock Grid.Row="5" Grid.Column="1" Margin="12,1" FontWeight="SemiBold" Text="{Binding AuthorCount}" />
+      <TextBlock Grid.Row="6" Text="Systems:" />
+      <TextBlock Grid.Row="6" Grid.Column="1" Margin="12,1" FontWeight="SemiBold" Text="{Binding SystemCount}" />
+
+      <StackPanel Grid.Column="2" Grid.Row="1" Grid.RowSpan="6" Spacing="4" HorizontalAlignment="Right">
+        <TextBlock Classes="subtle" HorizontalAlignment="Right" Text="Last Updated" />
+        <TextBlock HorizontalAlignment="Right" Text="{Binding LastUpdatedText}" />
+        <Button HorizontalAlignment="Right" Content="Refresh" Command="{Binding RefreshCommand}" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

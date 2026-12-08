@@ -41,6 +41,8 @@ namespace RATools.Views
         /// </summary>
         public static readonly IValueConverter IsNonZero = new FuncValueConverter<object, bool>(v => v != null && System.Convert.ToDouble(v) != 0.0);
 
+        public static readonly IValueConverter ItalicIfTrue = new FuncValueConverter<bool, FontStyle>(v => v ? FontStyle.Italic : FontStyle.Normal);
+
         /// <summary>
         /// Converts a value to <c>true</c> if its string representation matches the converter parameter.
         /// </summary>
