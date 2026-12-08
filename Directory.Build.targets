@@ -1,0 +1,13 @@
+<Project>
+
+  <!--
+    Jamiras.Core (Core submodule) only exposes its internals to Jamiras.UI.WPF.
+    Grant the same access to its Avalonia port without modifying the submodule.
+  -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Jamiras.Core'">
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Jamiras.UI.Avalonia</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

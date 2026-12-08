@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Jamiras.Controls"
+             xmlns:grid="using:Jamiras.ViewModels.Grid"
+             x:Class="Jamiras.Controls.GridView">
+  <UserControl.Styles>
+    <Style Selector="controls|GridRow">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="MinHeight" Value="28" />
+    </Style>
+    <Style Selector="ContentPresenter:nth-child(2n) > controls|GridRow">
+      <Setter Property="Background" Value="{DynamicResource JamirasRowAltBrush}" />
+    </Style>
+    <Style Selector="controls|GridRow:pointerover">
+      <Setter Property="Background" Value="{DynamicResource JamirasRowHoverBrush}" />
+    </Style>
+    <Style Selector="controls|GridRow > ContentPresenter">
+      <Setter Property="Margin" Value="8,2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="controls|GridRow TextBox">
+      <Setter Property="MinHeight" Value="24" />
+      <Setter Property="Padding" Value="6,2" />
+    </Style>
+    <Style Selector="Grid#headerGrid TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="8,6" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="Grid#footerGrid TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Margin" Value="8,4" />
+    </Style>
+    <Style Selector="Button.rowCommand">
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.rowCommand PathIcon">
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Height" Value="10" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="grid:GridRowCommandsViewModel">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+        <StackPanel Orientation="Horizontal" Spacing="2" IsVisible="{Binding CanReorder}">
+          <Button Classes="rowCommand" Command="{Binding MoveUpCommand}" ToolTip.Tip="Move up"
+                  IsVisible="{Binding IsMoveUpEnabled}">
+            <PathIcon Data="M1,8 L5,3 L9,8 Z" />
+          </Button>
+          <Button Classes="rowCommand" Command="{Binding MoveDownCommand}" ToolTip.Tip="Move down"
+                  IsVisible="{Binding IsMoveDownEnabled}">
+            <PathIcon Data="M1,3 L5,8 L9,3 Z" />
+          </Button>
+        </StackPanel>
+        <Button Classes="rowCommand" Command="{Binding RemoveCommand}" ToolTip.Tip="Remove"
+                IsVisible="{Binding CanRemove}">
+          <PathIcon Foreground="{DynamicResource JamirasErrorBrush}"
+                    Data="M2,1 L5,4 L6,4 L9,1 L10,2 L7,5 L7,6 L10,9 L9,10 L6,7 L5,7 L2,10 L1,9 L4,6 L4,5 L1,2 Z" />
+        </Button>
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Border Classes="card" Padding="0" ClipToBounds="True">
+    <Grid RowDefinitions="Auto,*,Auto" Grid.IsSharedSizeScope="True">
+      <Border Background="{DynamicResource JamirasHeaderBrush}"
+              BorderBrush="{DynamicResource JamirasDividerBrush}" BorderThickness="0,0,0,1">
+        <Grid x:Name="headerGrid" />
+      </Border>
+
+      <ScrollViewer Grid.Row="1" x:Name="scrollViewer"
+                    HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <ItemsControl x:Name="rowsList" IsTabStop="False"
+                        ItemsSource="{Binding RowViewModels, RelativeSource={RelativeSource AncestorType=controls:GridView}}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <controls:GridRow Owner="{Binding $parent[controls:GridView]}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <Button x:Name="addRowButton" Margin="6" Padding="10,4"
+                  Content="+ Add row" HorizontalAlignment="Left"
+                  IsVisible="{Binding CanAddRowsDynamically, RelativeSource={RelativeSource AncestorType=controls:GridView}}" />
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Row="2" x:Name="footerBorder"
+              Background="{DynamicResource JamirasFooterBrush}"
+              BorderBrush="{DynamicResource JamirasDividerBrush}" BorderThickness="0,1,0,0">
+        <Grid x:Name="footerGrid" />
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

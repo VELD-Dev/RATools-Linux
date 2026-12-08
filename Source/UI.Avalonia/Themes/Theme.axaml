@@ -1,0 +1,110 @@
+<!--
+  Shared look for Jamiras.UI.Avalonia. Load after FluentTheme:
+    <StyleInclude Source="avares://Jamiras.UI.Avalonia/Themes/Theme.axaml" />
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Jamiras.Controls">
+
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <LinearGradientBrush x:Key="JamirasHeaderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0" Color="#FFF7F9FC" />
+            <GradientStop Offset="1" Color="#FFEDF1F7" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="JamirasFooterBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#FFF4F6FA" />
+            <GradientStop Offset="1" Color="#FFEBEEF4" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="JamirasDividerBrush" Color="#FFDDE2EA" />
+          <SolidColorBrush x:Key="JamirasCardBrush" Color="#FFFFFFFF" />
+          <SolidColorBrush x:Key="JamirasCardBorderBrush" Color="#FFE1E5EC" />
+          <SolidColorBrush x:Key="JamirasSubtleTextBrush" Color="#FF5B6472" />
+          <SolidColorBrush x:Key="JamirasInfoBrush" Color="#FF2F6FDB" />
+          <SolidColorBrush x:Key="JamirasWarningBrush" Color="#FFC27C0E" />
+          <SolidColorBrush x:Key="JamirasErrorBrush" Color="#FFC4314B" />
+          <SolidColorBrush x:Key="JamirasOverlayBrush" Color="#66F4F6FA" />
+          <SolidColorBrush x:Key="JamirasRowAltBrush" Color="#08000000" />
+          <SolidColorBrush x:Key="JamirasRowHoverBrush" Color="#142F6FDB" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <LinearGradientBrush x:Key="JamirasHeaderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0" Color="#FF262A33" />
+            <GradientStop Offset="1" Color="#FF1E2129" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="JamirasFooterBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#FF23262E" />
+            <GradientStop Offset="1" Color="#FF1C1F26" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="JamirasDividerBrush" Color="#FF343944" />
+          <SolidColorBrush x:Key="JamirasCardBrush" Color="#FF242832" />
+          <SolidColorBrush x:Key="JamirasCardBorderBrush" Color="#FF363B47" />
+          <SolidColorBrush x:Key="JamirasSubtleTextBrush" Color="#FFA3ABB8" />
+          <SolidColorBrush x:Key="JamirasInfoBrush" Color="#FF6EA0FF" />
+          <SolidColorBrush x:Key="JamirasWarningBrush" Color="#FFF0B440" />
+          <SolidColorBrush x:Key="JamirasErrorBrush" Color="#FFFF6B81" />
+          <SolidColorBrush x:Key="JamirasOverlayBrush" Color="#88101216" />
+          <SolidColorBrush x:Key="JamirasRowAltBrush" Color="#0AFFFFFF" />
+          <SolidColorBrush x:Key="JamirasRowHoverBrush" Color="#226EA0FF" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <!-- Fluent reads these for every control template -->
+      <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">10</CornerRadius>
+
+      <CornerRadius x:Key="JamirasCardCornerRadius">10</CornerRadius>
+      <Thickness x:Key="JamirasDialogPadding">20,18</Thickness>
+      <Thickness x:Key="JamirasFooterPadding">16,12</Thickness>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- dialog buttons: consistent width and spacing -->
+  <Style Selector="StackPanel.dialogButtons > Button">
+    <Setter Property="MinWidth" Value="92" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- rounded "card" container for grouping content -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource JamirasCardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource JamirasCardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource JamirasCardCornerRadius}" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+
+  <Style Selector="TextBlock.subtle">
+    <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.headline">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- labelled fields (see DataTemplates.axaml) -->
+  <Style Selector="StackPanel.field">
+    <Setter Property="Spacing" Value="4" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+
+  <Style Selector="TextBlock.fieldLabel">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />
+  </Style>
+
+  <Style Selector="TextBox.invalid">
+    <Setter Property="BorderBrush" Value="{DynamicResource JamirasErrorBrush}" />
+  </Style>
+  <Style Selector="TextBox.invalid:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource JamirasErrorBrush}" />
+  </Style>
+  <Style Selector="TextBox.invalid:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource JamirasErrorBrush}" />
+  </Style>
+
+</Styles>

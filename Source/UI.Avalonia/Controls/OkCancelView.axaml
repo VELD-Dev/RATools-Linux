@@ -1,0 +1,45 @@
+<ContentControl xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                x:Class="Jamiras.Controls.OkCancelView"
+                IsTabStop="False">
+  <ContentControl.Template>
+    <ControlTemplate>
+      <Grid RowDefinitions="*,Auto,Auto">
+        <ContentPresenter Content="{TemplateBinding Content}"
+                          Margin="{DynamicResource JamirasDialogPadding}" />
+
+        <Rectangle Grid.Row="1" Height="1"
+                   Fill="{DynamicResource JamirasDividerBrush}" />
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource JamirasFooterBrush}"
+                Padding="{DynamicResource JamirasFooterPadding}">
+          <DockPanel LastChildFill="False">
+            <Button DockPanel.Dock="Left" MinWidth="92"
+                    AutomationProperties.AutomationId="extraButton"
+                    Content="{Binding ExtraButtonText, FallbackValue={x:Null}}"
+                    Command="{Binding ExtraButtonCommand, FallbackValue={x:Null}}"
+                    IsVisible="{Binding ExtraButtonText, FallbackValue={x:Null}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <StackPanel DockPanel.Dock="Right" Classes="dialogButtons"
+                        Orientation="Horizontal" Spacing="8">
+              <Button Classes="accent" IsDefault="True"
+                      AutomationProperties.AutomationId="okButton"
+                      Content="{Binding OkButtonText}"
+                      Command="{Binding OkCommand}" />
+              <Button AutomationProperties.AutomationId="noButton"
+                      Content="{Binding NoButtonText, FallbackValue={x:Null}}"
+                      Command="{Binding NoCommand, FallbackValue={x:Null}}"
+                      IsVisible="{Binding NoButtonText, FallbackValue={x:Null}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <Button IsCancel="True"
+                      AutomationProperties.AutomationId="cancelButton"
+                      Content="{Binding CancelButtonText}"
+                      Command="{Binding CancelCommand}"
+                      IsVisible="{Binding CancelButtonText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </ControlTemplate>
+  </ContentControl.Template>
+</ContentControl>

@@ -1,0 +1,139 @@
+<!--
+  Default views for Jamiras view models. Include in the application:
+    <Application.DataTemplates>
+      <DataTemplateInclude Source="avares://Jamiras.UI.Avalonia/Themes/DataTemplates.axaml" />
+    </Application.DataTemplates>
+-->
+<DataTemplates xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:controls="using:Jamiras.Controls"
+               xmlns:fields="using:Jamiras.ViewModels.Fields"
+               xmlns:grid="using:Jamiras.ViewModels.Grid">
+
+  <DataTemplate DataType="fields:TextFieldViewModel">
+    <StackPanel Classes="field">
+      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <TextBox Text="{Binding Text}"
+               MaxLength="{Binding MaxLength}"
+               IsEnabled="{Binding IsEnabled}"
+               AcceptsReturn="{Binding IsMultiline}"
+               TextWrapping="{Binding IsMultiline, Converter={x:Static controls:FieldConverters.WrapIfTrue}}"
+               TextAlignment="{Binding IsRightAligned, Converter={x:Static controls:FieldConverters.RightIfTrue}}"
+               AutomationProperties.AutomationId="{Binding Name}"
+               AutomationProperties.Name="{Binding Label}"
+               Classes.invalid="{Binding !IsValid}">
+        <ToolTip.Tip>
+          <MultiBinding Converter="{x:Static controls:FieldConverters.ErrorText}">
+            <Binding />
+            <Binding Path="IsValid" />
+          </MultiBinding>
+        </ToolTip.Tip>
+      </TextBox>
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="fields:IntegerFieldViewModel">
+    <StackPanel Classes="field">
+      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <TextBox Text="{Binding Text}" TextAlignment="Right"
+               MaxLength="{Binding MaxLength}"
+               IsEnabled="{Binding IsEnabled}"
+               AutomationProperties.AutomationId="{Binding Name}"
+               AutomationProperties.Name="{Binding Label}"
+               Classes.invalid="{Binding !IsValid}">
+        <ToolTip.Tip>
+          <MultiBinding Converter="{x:Static controls:FieldConverters.ErrorText}">
+            <Binding />
+            <Binding Path="IsValid" />
+          </MultiBinding>
+        </ToolTip.Tip>
+      </TextBox>
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="fields:DecimalFieldViewModel">
+    <StackPanel Classes="field">
+      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <TextBox Text="{Binding Text}" TextAlignment="Right"
+               MaxLength="{Binding MaxLength}"
+               IsEnabled="{Binding IsEnabled}"
+               AutomationProperties.AutomationId="{Binding Name}"
+               AutomationProperties.Name="{Binding Label}"
+               Classes.invalid="{Binding !IsValid}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="fields:CurrencyFieldViewModel">
+    <StackPanel Classes="field">
+      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <TextBox Text="{Binding Text}" TextAlignment="Right"
+               MaxLength="{Binding MaxLength}"
+               IsEnabled="{Binding IsEnabled}"
+               AutomationProperties.AutomationId="{Binding Name}"
+               AutomationProperties.Name="{Binding Label}"
+               Classes.invalid="{Binding !IsValid}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="fields:AutoCompleteFieldViewModel">
+    <StackPanel Classes="field">
+      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <TextBox Text="{Binding Text}"
+               MaxLength="{Binding MaxLength}"
+               IsEnabled="{Binding IsEnabled}"
+               AutomationProperties.AutomationId="{Binding Name}"
+               AutomationProperties.Name="{Binding Label}"
+               Classes.invalid="{Binding !IsValid}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="fields:LookupFieldViewModel">
+    <StackPanel Classes="field">
+      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <ComboBox ItemsSource="{Binding Items}"
+                SelectedValueBinding="{Binding Id}"
+                SelectedValue="{Binding SelectedId}"
+                DisplayMemberBinding="{Binding Label}"
+                HorizontalAlignment="Stretch"
+                IsEnabled="{Binding IsEnabled}"
+                AutomationProperties.AutomationId="{Binding Name}"
+                AutomationProperties.Name="{Binding Label}" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate DataType="fields:ReadOnlyTextFieldViewModel">
+    <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+               TextAlignment="{Binding IsRightAligned, Converter={x:Static controls:FieldConverters.RightIfTrue}}" />
+  </DataTemplate>
+
+  <!-- translucent overlay with a progress card; hidden while Label is empty -->
+  <DataTemplate DataType="fields:ProgressFieldViewModel">
+    <Panel IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <Border Background="{DynamicResource JamirasOverlayBrush}" />
+      <Border Classes="card" BoxShadow="0 8 24 0 #40000000"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              MinWidth="320" MaxWidth="480" Padding="20,16">
+        <StackPanel Spacing="8">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Classes="subtle" FontSize="12" VerticalAlignment="Bottom"
+                       Text="{Binding TimeRemainingString}" />
+            <TextBlock Classes="headline" FontSize="14" Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+          </DockPanel>
+          <ProgressBar Maximum="{Binding Target}" Value="{Binding Current}" Height="8" CornerRadius="4" />
+          <TextBlock Classes="subtle" FontSize="12" HorizontalAlignment="Right">
+            <Run Text="{Binding Percentage}" /><Run Text="%" />
+          </TextBlock>
+        </StackPanel>
+      </Border>
+    </Panel>
+  </DataTemplate>
+
+  <DataTemplate DataType="grid:GridViewModel">
+    <controls:GridView CanRemove="{Binding CanRemove}" CanReorder="{Binding CanReorder}"
+                       CanAddRowsDynamically="{Binding CanAddRowsDynamically}"
+                       GenerateDynamicRowMethod="{Binding GenerateDynamicRow}"
+                       Columns="{Binding Columns}" RowViewModels="{Binding Rows}"
+                       DoubleClickCommand="{Binding DoubleClickCommand}" />
+  </DataTemplate>
+
+</DataTemplates>
