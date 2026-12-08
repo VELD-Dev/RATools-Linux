@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:jamiras="using:Jamiras.Controls"
              x:Class="RATools.Views.OptionsDialog"
-             Width="640" Height="480">
+             Width="640" Height="600">
   <UserControl.Styles>
     <Style Selector="TextBlock.hint">
       <Setter Property="FontSize" Value="12" />
@@ -13,7 +13,7 @@
   </UserControl.Styles>
   <TabControl Padding="0,8,0,0">
     <TabItem Header="General">
-      <Grid RowDefinitions="Auto,Auto,*" Margin="16,0,16,8">
+      <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="16,0,16,8">
         <Border Classes="card" Margin="0,0,0,10">
           <StackPanel>
             <TextBlock Classes="headline" Text="User Name" />
@@ -23,6 +23,19 @@
         </Border>
 
         <Border Grid.Row="1" Classes="card" Margin="0,0,0,10">
+          <StackPanel>
+            <TextBlock Classes="headline" Text="Sign In" />
+            <TextBlock Classes="hint"
+                       Text="Lets RATools download a game's achievements, leaderboards and rich presence when no emulator directory has them. Code notes are downloaded without signing in. The password is only used to sign in and is not saved." />
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBox PasswordChar="•" Watermark="Password" Text="{Binding Password.SecretText}" />
+              <Button Grid.Column="1" Margin="6,0,0,0" MinWidth="90" Content="Sign In" Command="{Binding SignInCommand}" />
+            </Grid>
+            <TextBlock Classes="hint" Margin="0,6,0,0" Text="{Binding SignInStatus}" />
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Classes="card" Margin="0,0,0,10">
           <StackPanel>
             <TextBlock Classes="headline" Text="Web API Key" />
             <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,6">
@@ -39,11 +52,11 @@
           </StackPanel>
         </Border>
 
-        <Border Grid.Row="2" Classes="card">
+        <Border Grid.Row="3" Classes="card">
           <Grid RowDefinitions="Auto,Auto,*,Auto">
             <TextBlock Classes="headline" Text="Emulator Directories" />
             <TextBlock Grid.Row="1" Classes="hint"
-                       Text="Specifies the directories where RetroAchievements emulators are installed. Code notes are loaded from the emulator cache directories." />
+                       Text="Directories where RAIntegration emulators (RALibretro, RAP64, …) are installed. Their RACache is used first. Games not found here are downloaded from retroachievements.org." />
             <ListBox Grid.Row="2" CornerRadius="4" ItemsSource="{Binding Directories}" SelectedItem="{Binding SelectedDirectory}">
               <ListBox.Styles>
                 <Style Selector="ListBoxItem">

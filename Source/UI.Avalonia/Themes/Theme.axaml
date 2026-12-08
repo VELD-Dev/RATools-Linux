@@ -91,7 +91,7 @@
     <Setter Property="Margin" Value="0,0,0,8" />
   </Style>
 
-  <Style Selector="TextBlock.fieldLabel">
+  <Style Selector=":is(TextBlock).fieldLabel">
     <Setter Property="FontSize" Value="12" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />

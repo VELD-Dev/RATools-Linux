@@ -272,8 +272,8 @@ namespace Jamiras.Controls
                     break;
 
                 case GridColumnWidthType.Fixed:
-                    // fixed widths were sized for WPF's compact cells; allow for the cell padding
-                    definition.Width = new GridLength(column.Width + 16);
+                    // fixed widths were sized for WPF's smaller font and compact cells; scale them up and allow for the cell padding
+                    definition.Width = new GridLength(Math.Ceiling(column.Width * 1.2) + 16);
                     break;
             }
 

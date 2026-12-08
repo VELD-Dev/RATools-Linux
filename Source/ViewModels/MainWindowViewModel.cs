@@ -309,28 +309,24 @@ namespace RATools.ViewModels
             {
                 logger.WriteVerbose("Game ID: " + gameId);
 
-                foreach (var directory in ServiceRepository.Instance.FindService<ISettings>().EmulatorDirectories)
+                string error;
+                var dataDirectory = OnlineGameData.FindDataDirectory(ServiceRepository.Instance.FindService<ISettings>(), gameId, out error);
+                if (dataDirectory != null)
                 {
-                    var dataDirectory = Path.Combine(directory, "RACache", "Data");
-
-                    var notesFile = Path.Combine(dataDirectory, gameId + "-Notes.json");
-                    if (!File.Exists(notesFile))
-                        notesFile = Path.Combine(dataDirectory, gameId + "-Notes2.txt");
-
-                    if (File.Exists(notesFile))
-                    {
-                        logger.WriteVerbose("Found code notes in " + dataDirectory);
-                        viewModel = new GameViewModel(gameId, gameTitle);
-                        viewModel.AssociateRACacheDirectory(dataDirectory);
-                        break;
-                    }
+                    logger.WriteVerbose("Found code notes in " + dataDirectory);
+                    viewModel = new GameViewModel(gameId, gameTitle);
+                    viewModel.AssociateRACacheDirectory(dataDirectory);
                 }
+
+                if (error != null)
+                    logger.WriteWarning("Could not download game data: " + error);
 
                 if (viewModel == null)
                 {
                     logger.WriteVerbose("Could not find code notes");
                     TaskDialogViewModel.ShowWarningMessage("Could not locate code notes for game " + gameId,
-                        "The game does not appear to have been recently loaded in any of the emulators specified in the Settings dialog.");
+                        "The game was not found in any of the emulator directories specified in the Settings dialog, and could not be downloaded from retroachievements.org" +
+                        (error != null ? ":\n" + error : "."));
 
                     viewModel = new GameViewModel(gameId, gameTitle);
                     viewModel.AssociateRACacheDirectory(null);

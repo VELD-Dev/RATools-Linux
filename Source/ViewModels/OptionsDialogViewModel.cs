@@ -35,6 +35,12 @@ namespace RATools.ViewModels
 
             SettingsLinkCommand = new DelegateCommand(OpenSettingsLink);
 
+            Password = new SecretTextFieldViewModel("Password", 255);
+            SignInCommand = new DelegateCommand(SignIn);
+            _doRequestToken = settings.DoRequestToken;
+            if (!String.IsNullOrEmpty(_doRequestToken))
+                SignInStatus = "Signed in as " + settings.UserName + ".";
+
             Directories = new ObservableCollection<DirectoryViewModel>();
             foreach (var path in settings.EmulatorDirectories)
             {
@@ -89,6 +95,37 @@ namespace RATools.ViewModels
             ServiceRepository.Instance.FindService<IBrowserService>().OpenUrl("https://retroachievements.org/controlpanel.php");
         }
 
+        public SecretTextFieldViewModel Password { get; private set; }
+
+        public static readonly ModelProperty SignInStatusProperty = ModelProperty.Register(typeof(OptionsDialogViewModel), "SignInStatus", typeof(string), "Not signed in.");
+
+        public string SignInStatus
+        {
+            get { return (string)GetValue(SignInStatusProperty); }
+            private set { SetValue(SignInStatusProperty, value); }
+        }
+
+        public CommandBase SignInCommand { get; private set; }
+
+        private void SignIn()
+        {
+            string user, token;
+            var error = OnlineGameData.Login(UserName.Text, Password.SecretText, out user, out token);
+            if (error != null)
+            {
+                SignInStatus = error;
+                return;
+            }
+
+            // the password is only exchanged for a token, never stored
+            Password.SecretText = String.Empty;
+            UserName.Text = user;
+            _doRequestToken = token;
+            SignInStatus = "Signed in as " + user + ".";
+        }
+
+        private string _doRequestToken;
+
         public class DirectoryViewModel
         {
             public string Path { get; set; }
@@ -110,6 +147,7 @@ namespace RATools.ViewModels
             var settings = (Settings)_settings;
             settings.UserName = UserName.Text;
             settings.ApiKey = ApiKey.SecretText;
+            settings.DoRequestToken = _doRequestToken;
 
             settings.EmulatorDirectories.Clear();
             foreach (var directoryViewModel in Directories)

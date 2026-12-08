@@ -12,7 +12,7 @@
 
   <DataTemplate DataType="fields:TextFieldViewModel">
     <StackPanel Classes="field">
-      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <AccessText Classes="fieldLabel" Text="{Binding Label}" />
       <TextBox Text="{Binding Text}"
                MaxLength="{Binding MaxLength}"
                IsEnabled="{Binding IsEnabled}"
@@ -34,7 +34,7 @@
 
   <DataTemplate DataType="fields:IntegerFieldViewModel">
     <StackPanel Classes="field">
-      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <AccessText Classes="fieldLabel" Text="{Binding Label}" />
       <TextBox Text="{Binding Text}" TextAlignment="Right"
                MaxLength="{Binding MaxLength}"
                IsEnabled="{Binding IsEnabled}"
@@ -53,7 +53,7 @@
 
   <DataTemplate DataType="fields:DecimalFieldViewModel">
     <StackPanel Classes="field">
-      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <AccessText Classes="fieldLabel" Text="{Binding Label}" />
       <TextBox Text="{Binding Text}" TextAlignment="Right"
                MaxLength="{Binding MaxLength}"
                IsEnabled="{Binding IsEnabled}"
@@ -65,7 +65,7 @@
 
   <DataTemplate DataType="fields:CurrencyFieldViewModel">
     <StackPanel Classes="field">
-      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <AccessText Classes="fieldLabel" Text="{Binding Label}" />
       <TextBox Text="{Binding Text}" TextAlignment="Right"
                MaxLength="{Binding MaxLength}"
                IsEnabled="{Binding IsEnabled}"
@@ -77,7 +77,7 @@
 
   <DataTemplate DataType="fields:AutoCompleteFieldViewModel">
     <StackPanel Classes="field">
-      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <AccessText Classes="fieldLabel" Text="{Binding Label}" />
       <TextBox Text="{Binding Text}"
                MaxLength="{Binding MaxLength}"
                IsEnabled="{Binding IsEnabled}"
@@ -89,7 +89,7 @@
 
   <DataTemplate DataType="fields:LookupFieldViewModel">
     <StackPanel Classes="field">
-      <TextBlock Classes="fieldLabel" Text="{Binding Label}" />
+      <AccessText Classes="fieldLabel" Text="{Binding Label}" />
       <ComboBox ItemsSource="{Binding Items}"
                 SelectedValueBinding="{Binding Id}"
                 SelectedValue="{Binding SelectedId}"
