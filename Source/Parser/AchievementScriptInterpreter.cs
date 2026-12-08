@@ -230,7 +230,7 @@ namespace RATools.Parser
                 var error = Error.InnerError;
                 while (error != null)
                 {
-                    builder.AppendLine();
+                    builder.Append("\r\n");
                     builder.AppendFormat("- {0}:{1} {2}", error.Location.Start.Line, error.Location.Start.Column, error.Message);
                     error = error.InnerError;
                 }

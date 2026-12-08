@@ -387,7 +387,7 @@ namespace RATools.Parser
                 Indent += 4;
                 while (source.Length > 0)
                 {
-                    builder.AppendLine();
+                    builder.Append("\r\n");
                     builder.Append(' ', Indent);
                     AppendPartialLine(builder, source, FindSplitIndex(source));
                 }
@@ -408,7 +408,7 @@ namespace RATools.Parser
                 if (count >= 0)
                 {
                     // all parens on this line are matched, put the extra paren on a separate line.
-                    builder.AppendLine();
+                    builder.Append("\r\n");
                     builder.Append(' ', Indent);
                     builder.Append(')');
                     _remainingWidth = WrapWidth - Indent - 1;
@@ -426,7 +426,7 @@ namespace RATools.Parser
             while (source.Length > availableWidth)
             {
                 AppendPartialLine(builder, source, FindSplitIndex(source));
-                builder.AppendLine();
+                builder.Append("\r\n");
                 builder.Append(' ', Indent);
             }
 
@@ -441,7 +441,7 @@ namespace RATools.Parser
                 while (builder.Length > 0 && builder[builder.Length - 1] == ' ')
                     builder.Length--;
 
-                builder.AppendLine();
+                builder.Append("\r\n");
                 builder.Append(' ', Indent);
             }
 
@@ -1101,7 +1101,7 @@ namespace RATools.Parser
 
                     if (WrapWidth != Int32.MaxValue)
                     {
-                        builder.AppendLine();
+                        builder.Append("\r\n");
                         builder.Append(' ', Indent);
                     }
 
@@ -1149,7 +1149,7 @@ namespace RATools.Parser
             if (WrapWidth != Int32.MaxValue)
             {
                 Indent -= 4;
-                builder.AppendLine();
+                builder.Append("\r\n");
                 builder.Append(' ', Indent);
             }
 

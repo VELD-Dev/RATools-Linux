@@ -567,6 +567,7 @@ namespace RATools.Parser
 
             using (var writer = new StreamWriter(_fileSystemService.CreateFile(_filename)))
             {
+                writer.NewLine = "\r\n";
                 writer.WriteLine(minimumVersion);
                 writer.WriteLine(Title);
 
@@ -615,6 +616,7 @@ namespace RATools.Parser
 
                     using (var writer = new StreamWriter(_fileSystemService.CreateFile(richPresenceFilename)))
                     {
+                        writer.NewLine = "\r\n";
                         writer.Write(RichPresence.Script);
                     }
                 }

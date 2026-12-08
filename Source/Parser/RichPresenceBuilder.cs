@@ -409,7 +409,7 @@ namespace RATools.Parser
                     continue;
 
                 builder.Append("Lookup:");
-                builder.AppendLine(lookup.Key);
+                builder.Append(lookup.Key).Append("\r\n");
 
                 var fallback = (lookup.Value.Fallback != null && lookup.Value.Fallback.Value.Length > 0) ? lookup.Value.Fallback.Value : null;
                 AppendRichPresenceLookupEntries(builder, lookup.Value.Entries, serializationContext, fallback);
@@ -417,10 +417,10 @@ namespace RATools.Parser
                 if (fallback != null)
                 {
                     builder.Append("*=");
-                    builder.AppendLine(fallback);
+                    builder.Append(fallback).Append("\r\n");
                 }
 
-                builder.AppendLine();
+                builder.Append("\r\n");
             }
 
             bool disableBuiltInMacros = serializationContext.MinimumVersion < Data.Version._1_0;
@@ -436,25 +436,25 @@ namespace RATools.Parser
                     continue;
 
                 builder.Append("Format:");
-                builder.AppendLine(value.Key);
+                builder.Append(value.Key).Append("\r\n");
 
                 builder.Append("FormatType=");
-                builder.AppendLine(Value.GetFormatString(value.Value.Format));
+                builder.Append(Value.GetFormatString(value.Value.Format)).Append("\r\n");
 
-                builder.AppendLine();
+                builder.Append("\r\n");
             }
 
-            builder.AppendLine("Display:");
+            builder.Append("Display:").Append("\r\n");
             foreach (var displayString in _displayStrings.Where(d => d.Condition != null))
             {
                 builder.Append('?');
                 builder.Append(displayString.Condition.Serialize(serializationContext));
                 builder.Append('?');
-                builder.AppendLine(displayString.Serialize(serializationContext));
+                builder.Append(displayString.Serialize(serializationContext)).Append("\r\n");
             }
             var defaultDisplayString = _displayStrings.FirstOrDefault(d => d.Condition == null);
             if (defaultDisplayString != null)
-                builder.AppendLine(defaultDisplayString.Serialize(serializationContext));
+                builder.Append(defaultDisplayString.Serialize(serializationContext)).Append("\r\n");
 
             return builder.ToString();
         }
@@ -500,7 +500,7 @@ namespace RATools.Parser
                     {
                         builder.Append(key);
                         builder.Append('=');
-                        builder.AppendLine(entries[key]);
+                        builder.Append(entries[key]).Append("\r\n");
                     }
                 }
             }
@@ -566,7 +566,7 @@ namespace RATools.Parser
                     }
 
                     builder.Append('=');
-                    builder.AppendLine(value);
+                    builder.Append(value).Append("\r\n");
                 }
             }
         }

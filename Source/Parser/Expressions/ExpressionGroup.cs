@@ -385,7 +385,7 @@ namespace RATools.Parser.Expressions
 
                 foreach (var expression in Expressions)
                 {
-                    builder.AppendLine();
+                    builder.Append("\r\n");
                     expression.AppendString(builder);
                 }
             }
@@ -395,7 +395,7 @@ namespace RATools.Parser.Expressions
 
                 foreach (var expression in ParseErrors)
                 {
-                    builder.AppendLine();
+                    builder.Append("\r\n");
                     expression.AppendString(builder);
                 }
             }
