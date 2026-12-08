@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Input;
+using Avalonia.Input;
 
 namespace RATools.ViewModels
 {
@@ -52,15 +53,17 @@ namespace RATools.ViewModels
 
         private static void GoToFile(string filePath)
         {
-            if (!File.Exists(filePath))
-            {
-                filePath = Path.GetDirectoryName(filePath);
-                Process.Start("explorer.exe", "\"" + filePath + "\"");
-            }
+            bool exists = File.Exists(filePath);
+            var directory = Path.GetDirectoryName(filePath);
+            if (!exists)
+                filePath = directory;
+
+            if (System.OperatingSystem.IsWindows())
+                Process.Start("explorer.exe", exists ? "/select,\"" + filePath + "\"" : "\"" + filePath + "\"");
+            else if (System.OperatingSystem.IsMacOS())
+                Process.Start("open", exists ? new[] { "-R", filePath } : new[] { filePath });
             else
-            {
-                Process.Start("explorer.exe", "/select,\"" + filePath + "\"");
-            }
+                Process.Start("xdg-open", directory); // no standard way to highlight the file
         }
 
         /// <summary>

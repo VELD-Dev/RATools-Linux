@@ -1,0 +1,16 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.App"
+             Name="RA Tools">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://Jamiras.UI.Avalonia/Themes/Theme.axaml" />
+    <StyleInclude Source="avares://RATools/Views/EditorTheme.axaml" />
+  </Application.Styles>
+
+  <Application.DataTemplates>
+    <DataTemplateInclude Source="avares://Jamiras.UI.Avalonia/Themes/DataTemplates.axaml" />
+    <DataTemplateInclude Source="avares://RATools/Views/GameViewer.axaml" />
+  </Application.DataTemplates>
+</Application>

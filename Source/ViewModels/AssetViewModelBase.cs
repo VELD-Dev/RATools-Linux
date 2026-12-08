@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using System.Windows.Media;
+using Avalonia.Media;
 
 namespace RATools.ViewModels
 {
@@ -421,10 +421,10 @@ namespace RATools.ViewModels
             Published.OnShowHexValuesChanged(e);
         }
 
-        public static readonly ModelProperty BadgeProperty = ModelProperty.RegisterDependant(typeof(AssetViewModelBase), "Badge", typeof(ImageSource), new ModelProperty[0], GetBadge);
-        public ImageSource Badge
+        public static readonly ModelProperty BadgeProperty = ModelProperty.RegisterDependant(typeof(AssetViewModelBase), "Badge", typeof(IImage), new ModelProperty[0], GetBadge);
+        public IImage Badge
         {
-            get { return (ImageSource)GetValue(BadgeProperty); }
+            get { return (IImage)GetValue(BadgeProperty); }
         }
 
         internal string BadgeName
@@ -442,7 +442,7 @@ namespace RATools.ViewModels
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private string _badgeName;
 
-        private static ImageSource GetBadge(ModelBase model)
+        private static IImage GetBadge(ModelBase model)
         {
             var vm = (AssetViewModelBase)model;
             if (Achievement.IsValidBadgeName(vm.Generated.BadgeName))

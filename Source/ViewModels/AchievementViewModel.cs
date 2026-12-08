@@ -78,9 +78,9 @@ namespace RATools.ViewModels
                 {
                     default:
                     case AchievementType.None: return null;
-                    case AchievementType.Missable: return "/RATools;component/Resources/missable.png";
-                    case AchievementType.Progression: return "/RATools;component/Resources/progression.png";
-                    case AchievementType.WinCondition: return "/RATools;component/Resources/win-condition.png";
+                    case AchievementType.Missable: return "avares://RATools/Resources/missable.png";
+                    case AchievementType.Progression: return "avares://RATools/Resources/progression.png";
+                    case AchievementType.WinCondition: return "avares://RATools/Resources/win-condition.png";
                 }
             }
         }

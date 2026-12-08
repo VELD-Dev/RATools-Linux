@@ -63,14 +63,14 @@ namespace Jamiras.ViewModels
         }
 
         /// <summary>
-        /// <see cref="ModelProperty"/> for <see cref="IImage"/>
+        /// <see cref="ModelProperty"/> for <see cref="ImageSource"/>
         /// </summary>
-        public static readonly ModelProperty ImageSourceProperty = ModelProperty.Register(typeof(CommandViewModel), "IImage", typeof(IImage), null);
+        public static readonly ModelProperty ImageSourceProperty = ModelProperty.Register(typeof(CommandViewModel), "ImageSource", typeof(IImage), null);
 
         /// <summary>
         /// Gets or sets an image to display in the control.
         /// </summary>
-        public IImage IImage
+        public IImage ImageSource
         {
             get { return (IImage)GetValue(ImageSourceProperty); }
             set { SetValue(ImageSourceProperty, value); }

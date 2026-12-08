@@ -45,7 +45,7 @@ namespace RATools.ViewModels
 
         public override string ViewerImage
         {
-            get { return "/RATools;component/Resources/rich_presence.png"; }
+            get { return "avares://RATools/Resources/rich_presence.png"; }
         }
 
 

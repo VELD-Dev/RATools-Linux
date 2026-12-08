@@ -11,7 +11,7 @@ namespace RATools.ViewModels.Navigation
     {
         public string ImageResourcePath
         {
-            get { return string.Format("/RATools;component/Resources/{0}.png", ImageName); }
+            get { return string.Format("avares://RATools/Resources/{0}.png", ImageName); }
         }
 
         public string ImageName

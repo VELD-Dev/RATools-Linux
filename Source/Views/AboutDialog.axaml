@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.AboutDialog">
+  <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" MinWidth="320">
+    <Image Grid.RowSpan="3" Source="avares://RATools/Resources/Icon.png"
+           Width="48" Height="48" VerticalAlignment="Top" Margin="0,0,14,0" />
+    <TextBlock Grid.Column="1" Classes="headline">
+      <Run FontWeight="Bold" Text="{Binding ProductVersion}" /><Run Text=" - " /><Run Text="{Binding BuildDate}" />
+    </TextBlock>
+    <HyperlinkButton Grid.Column="1" Grid.Row="1" Classes="inline" Margin="0,4,0,0"
+                     Content="{Binding SourceLink}" Command="{Binding SourceLinkCommand}" />
+    <TextBlock Grid.Column="1" Grid.Row="2" Classes="subtle" Margin="0,6,0,0" FontSize="11" Text="{Binding CPUMode}" />
+  </Grid>
+</UserControl>

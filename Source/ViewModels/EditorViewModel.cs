@@ -408,21 +408,21 @@ namespace RATools.ViewModels
 
         protected override void OnKeyPressed(KeyPressedEventArgs e)
         {
-            if (e.Key == System.Windows.Input.Key.F12 && e.Modifiers == System.Windows.Input.ModifierKeys.None)
+            if (e.Key == Avalonia.Input.Key.F12 && e.Modifiers == Avalonia.Input.KeyModifiers.None)
             {
                 GotoDefinitionAtCursor();
                 e.Handled = true;
                 return;
             }
 
-            if (e.Key == System.Windows.Input.Key.E && e.Modifiers == System.Windows.Input.ModifierKeys.Control)
+            if (e.Key == Avalonia.Input.Key.E && e.Modifiers == Avalonia.Input.KeyModifiers.Control)
             {
                 ErrorsToolWindow.IsVisible = !ErrorsToolWindow.IsVisible;
                 e.Handled = true;
                 return;
             }
 
-            if (e.Key == System.Windows.Input.Key.F8)
+            if (e.Key == Avalonia.Input.Key.F8)
             {
                 GotoNextError(e.Modifiers);
                 e.Handled = true;
@@ -487,12 +487,12 @@ namespace RATools.ViewModels
             }
         }
 
-        private void GotoNextError(System.Windows.Input.ModifierKeys modifierKeys)
+        private void GotoNextError(Avalonia.Input.KeyModifiers modifierKeys)
         {
             var errorsToolWindowViewModel = ((ErrorsToolWindowViewModel)ErrorsToolWindow);
             if (errorsToolWindowViewModel.References.Count > 0)
             {
-                if (modifierKeys == System.Windows.Input.ModifierKeys.Shift)
+                if (modifierKeys == Avalonia.Input.KeyModifiers.Shift)
                 {
                     if (errorsToolWindowViewModel.SelectedReferenceIndex > 0)
                         errorsToolWindowViewModel.SelectedReferenceIndex--;
@@ -501,7 +501,7 @@ namespace RATools.ViewModels
 
                     errorsToolWindowViewModel.GotoReferenceCommand.Execute(errorsToolWindowViewModel.References[errorsToolWindowViewModel.SelectedReferenceIndex]);
                 }
-                else if (modifierKeys == System.Windows.Input.ModifierKeys.None)
+                else if (modifierKeys == Avalonia.Input.KeyModifiers.None)
                 {
                     if (errorsToolWindowViewModel.SelectedReferenceIndex < 0)
                         errorsToolWindowViewModel.SelectedReferenceIndex = 0;

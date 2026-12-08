@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RATools.ViewModels"
+             xmlns:views="using:RATools.Views"
+             x:Class="RATools.Views.AssetBody">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.notes">
+      <Setter Property="FontStyle" Value="Italic" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Opacity" Value="0.8" />
+    </Style>
+    <Style Selector="TextBlock.notes.addAddress">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="TextBlock.definition">
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:RequirementComparisonViewModel">
+      <Grid Margin="0,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" MinWidth="200" MaxWidth="400" SharedSizeGroup="definition" />
+          <ColumnDefinition Width="Auto" MinWidth="200" MaxWidth="400" SharedSizeGroup="otherDefinition" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <SelectableTextBlock Classes="definition" Classes.added="{Binding IsModified}" Text="{Binding Definition}" />
+        <SelectableTextBlock Grid.Column="1" Classes="definition" Classes.removed="{Binding IsModified}" Text="{Binding OtherDefinition}" />
+        <views:CodeNotes Grid.Column="2" />
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="vm:RequirementViewModel">
+      <Grid Margin="0,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" MinWidth="200" SharedSizeGroup="definition" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <SelectableTextBlock Classes="definition" Text="{Binding Definition}" />
+        <views:CodeNotes Grid.Column="1" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Grid Grid.IsSharedSizeScope="True" RowDefinitions="Auto,*" Margin="8,0,8,8">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto" SharedSizeGroup="definition" />
+      <ColumnDefinition Width="Auto" SharedSizeGroup="otherDefinition" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Bottom">
+      <TextBlock Classes="sectionHeader" Margin="0" Text="{Binding TriggerSource}" />
+      <HyperlinkButton Classes="subtle" Content="Source" VerticalAlignment="Bottom"
+                       Command="{Binding $parent[Window].DataContext.Game.GoToSourceCommand}"
+                       CommandParameter="{Binding SourceLine}"
+                       IsVisible="{Binding SourceLine, Converter={x:Static views:Converters.IsNonZero}}" />
+    </StackPanel>
+    <TextBlock Grid.Column="1" Classes="sectionHeader" Margin="0" Text="{Binding Other.Source}" />
+    <TextBlock Grid.Column="2" Classes="sectionHeader" Margin="0" Text="Code Notes" />
+
+    <!-- triggers -->
+    <ItemsControl Grid.Row="1" Grid.ColumnSpan="3" ItemsSource="{Binding Triggers}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0"
+                        IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding Label, StringFormat='[{0}]'}" />
+              <HyperlinkButton Classes="subtle" Content="Copy to Clipboard" VerticalAlignment="Bottom"
+                               Command="{Binding CopyToClipboardCommand}"
+                               IsVisible="{Binding CopyToClipboardCommand, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Groups}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel>
+                    <TextBlock Text="{Binding Label}" Margin="0,6,0,2" FontSize="14" FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding Requirements}" Margin="8,0,0,4" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Grid>
+</UserControl>

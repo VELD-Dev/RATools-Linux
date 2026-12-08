@@ -12,10 +12,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
 
 namespace RATools.ViewModels
 {
@@ -69,7 +69,7 @@ namespace RATools.ViewModels
         {
             public string Title { get; set; }
             public string Description { get; set; }
-            public ImageSource Badge { get; set; }
+            public IImage Badge { get; set; }
         }
 
         public CommandBase SearchCommand { get; private set; }
@@ -118,8 +118,7 @@ namespace RATools.ViewModels
                             return false;
                         }
 
-                        BitmapImage image = new BitmapImage(new Uri(path));
-                        image.Freeze();
+                        Bitmap image = new Bitmap(path);
 
                         _achievements.Add(new BadgeViewModel
                         {
@@ -184,11 +183,10 @@ namespace RATools.ViewModels
                         var badgeName = achievement.GetField("BadgeName").StringValue;
 
                         var path = RAWebCache.Instance.GetBadge(badgeName);
-                        BitmapImage image = null;
+                        Bitmap image = null;
                         if (File.Exists(path))
                         {
-                            image = new BitmapImage(new Uri(path));
-                            image.Freeze();
+                            image = new Bitmap(path);
                         }
 
                         _achievements.Add(new BadgeViewModel
@@ -282,25 +280,11 @@ namespace RATools.ViewModels
 
             if (vm.ShowSaveFileDialog() == DialogResult.Ok)
             {
-                var rect = new Rect(new Point(), listView.RenderSize);
-                DrawingVisual dv = new DrawingVisual();
-                using (var context = dv.RenderOpen())
+                var size = listView.Bounds.Size;
+                using (var bitmap = new RenderTargetBitmap(new PixelSize((int)size.Width, (int)size.Height)))
                 {
-                    var brush = new VisualBrush(listView);
-                    context.DrawRectangle(brush, null, rect);
-                }
-                RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(
-                    (int)rect.Width,
-                    (int)rect.Height,
-                    96, 96, // DPI
-                    PixelFormats.Default);
-                renderTargetBitmap.Render(dv);
-
-                PngBitmapEncoder pngEncoder = new PngBitmapEncoder();
-                pngEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
-                using (var fileStream = new FileStream(vm.FileNames[0], FileMode.Create))
-                {
-                    pngEncoder.Save(fileStream);
+                    bitmap.Render(listView);
+                    bitmap.Save(vm.FileNames[0], new PngBitmapEncoderOptions());
                 }
             }
         }

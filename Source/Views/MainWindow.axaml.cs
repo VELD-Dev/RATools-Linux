@@ -1,47 +1,21 @@
-﻿using Jamiras.Components;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Threading;
+using Jamiras.Components;
 using Jamiras.Controls;
 using Jamiras.Services;
 using Jamiras.ViewModels;
 using RATools.ViewModels;
 using System;
-using System.ComponentModel;
-using System.Windows;
-using System.Windows.Input;
 
 namespace RATools.Views
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
 
-            MouseDown += MainWindow_MouseDown;
-        }
-
-        private void MainWindow_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            GameViewModel game;
-            switch (e.ChangedButton)
-            {
-                case MouseButton.XButton1:
-                    game = ((MainWindowViewModel)DataContext).Game;
-                    if (game != null)
-                        game.NavigateBack();
-                    break;
-                case MouseButton.XButton2:
-                    game = ((MainWindowViewModel)DataContext).Game;
-                    if (game != null)
-                        game.NavigateForward();
-                    break;
-            }
-        }
-
-        protected override void OnInitialized(EventArgs e)
-        {
             CoreServices.RegisterServices();
             UIServices.RegisterServices();
 
@@ -76,12 +50,31 @@ namespace RATools.Views
             var args = Environment.GetCommandLineArgs();
             if (args.Length > 1)
             {
-                Dispatcher.InvokeAsync(() => {
+                Dispatcher.UIThread.Post(() =>
+                {
                     viewModel.DragDropScriptCommand.Execute(new string[] { args[1] });
                 });
             }
+        }
 
-            base.OnInitialized(e);
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
+        {
+            base.OnPointerPressed(e);
+
+            // mouse back/forward buttons navigate through the asset history
+            var game = ((MainWindowViewModel)DataContext).Game;
+            if (game == null)
+                return;
+
+            switch (e.GetCurrentPoint(this).Properties.PointerUpdateKind)
+            {
+                case PointerUpdateKind.XButton1Pressed:
+                    game.NavigateBack();
+                    break;
+                case PointerUpdateKind.XButton2Pressed:
+                    game.NavigateForward();
+                    break;
+            }
         }
 
         private static void UnhandledExceptionHandler(object sender, DispatchExceptionEventArgs e)
@@ -114,7 +107,7 @@ namespace RATools.Views
             TaskDialogViewModel.ShowErrorMessage(innerException.Message, detail, title);
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnClosing(WindowClosingEventArgs e)
         {
             var viewModel = DataContext as MainWindowViewModel;
             if (viewModel != null && !viewModel.CloseEditor())

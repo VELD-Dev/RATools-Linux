@@ -8,8 +8,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
 
 namespace RATools.ViewModels
 {
@@ -114,13 +114,13 @@ namespace RATools.ViewModels
             PointsSummary = points.ToString();
         }
 
-        public static readonly ModelProperty BadgeProperty = ModelProperty.RegisterDependant(typeof(AchievementsListViewModel), "Badge", typeof(ImageSource), new ModelProperty[0], GetBadge);
-        public ImageSource Badge
+        public static readonly ModelProperty BadgeProperty = ModelProperty.RegisterDependant(typeof(AchievementsListViewModel), "Badge", typeof(IImage), new ModelProperty[0], GetBadge);
+        public IImage Badge
         {
-            get { return (ImageSource)GetValue(BadgeProperty); }
+            get { return (IImage)GetValue(BadgeProperty); }
         }
 
-        private static ImageSource GetBadge(ModelBase model)
+        private static IImage GetBadge(ModelBase model)
         {
             var vm = (AchievementsListViewModel)model;
             if (!String.IsNullOrEmpty(vm._badgeName) && vm._badgeName != "0")
@@ -131,11 +131,10 @@ namespace RATools.ViewModels
                 var name = "i" + vm._badgeName;
                 if (Path.GetExtension(name) == "")
                     name += ".png";
-                var path = Path.Combine(Path.Combine(vm._owner.RACacheDirectory, "..\\Badge"), name);
+                var path = Path.Combine(vm._owner.RACacheDirectory, "..", "Badge", name);
                 if (File.Exists(path))
                 {
-                    var image = new BitmapImage(new Uri(path));
-                    image.Freeze();
+                    var image = new Bitmap(path);
                     return image;
                 }
             }

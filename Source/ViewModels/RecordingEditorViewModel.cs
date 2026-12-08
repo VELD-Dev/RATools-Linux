@@ -38,8 +38,8 @@ namespace RATools.ViewModels
 
                 var now = DateTime.Now;
                 _recorder = System.IO.File.CreateText(
-                    String.Format("recordings\\{0:D4}{1:D2}{2:D2}-{3:D2}{4:D2}{5:D2}.txt",
-                                  now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second));
+                    System.IO.Path.Combine("recordings", String.Format("{0:D4}{1:D2}{2:D2}-{3:D2}{4:D2}{5:D2}.txt",
+                                  now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second)));
                 _recorder.Write(e.Content);
                 _recorder.WriteLine("==-==-==-==-==-==");
                 _recorder.Flush();
@@ -55,18 +55,18 @@ namespace RATools.ViewModels
 
             switch (e.Key)
             {
-                case System.Windows.Input.Key.LeftCtrl:
-                case System.Windows.Input.Key.LeftAlt:
-                case System.Windows.Input.Key.LeftShift:
-                case System.Windows.Input.Key.RightCtrl:
-                case System.Windows.Input.Key.RightAlt:
-                case System.Windows.Input.Key.RightShift:
+                case Avalonia.Input.Key.LeftCtrl:
+                case Avalonia.Input.Key.LeftAlt:
+                case Avalonia.Input.Key.LeftShift:
+                case Avalonia.Input.Key.RightCtrl:
+                case Avalonia.Input.Key.RightAlt:
+                case Avalonia.Input.Key.RightShift:
                     // don't record these
                     break;
 
                 default:
                     _recordingStopwatch.Stop();
-                    var c = ((e.Modifiers & System.Windows.Input.ModifierKeys.Control) == 0) ? e.GetChar() : '\0';
+                    var c = ((e.Modifiers & Avalonia.Input.KeyModifiers.Control) == 0) ? e.GetChar() : '\0';
                     if (c != '\0' && c != ' ')
                     {
                         _recorder.WriteLine(String.Format("{0} {1}", _recordingStopwatch.ElapsedMilliseconds, c));
@@ -74,9 +74,9 @@ namespace RATools.ViewModels
                     else
                     {
                         _recorder.WriteLine(String.Format("{0} {1}{2}{3}{4}", _recordingStopwatch.ElapsedMilliseconds,
-                            ((e.Modifiers & System.Windows.Input.ModifierKeys.Control) != 0) ? "Ctrl+" : "",
-                            ((e.Modifiers & System.Windows.Input.ModifierKeys.Alt) != 0) ? "Alt+" : "",
-                            ((e.Modifiers & System.Windows.Input.ModifierKeys.Shift) != 0) ? "Shift+" : "",
+                            ((e.Modifiers & Avalonia.Input.KeyModifiers.Control) != 0) ? "Ctrl+" : "",
+                            ((e.Modifiers & Avalonia.Input.KeyModifiers.Alt) != 0) ? "Alt+" : "",
+                            ((e.Modifiers & Avalonia.Input.KeyModifiers.Shift) != 0) ? "Shift+" : "",
                             e.Key));
                     }
                     _recordingStopwatch.Restart();

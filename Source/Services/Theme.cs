@@ -4,7 +4,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using System.Windows.Media;
+using Avalonia.Media;
 
 namespace RATools.Services
 {
@@ -43,8 +43,8 @@ namespace RATools.Services
         {
             SetColor(Color.Background, Colors.White);
             SetColor(Color.Foreground, Colors.Black);
-            SetColor(Color.ScrollBarBackground, System.Windows.Media.Color.FromRgb(0xE0, 0xE0, 0xE0));
-            SetColor(Color.ScrollBarForeground, System.Windows.Media.Color.FromRgb(0xC0, 0xC0, 0xC0));
+            SetColor(Color.ScrollBarBackground, Avalonia.Media.Color.FromRgb(0xE0, 0xE0, 0xE0));
+            SetColor(Color.ScrollBarForeground, Avalonia.Media.Color.FromRgb(0xC0, 0xC0, 0xC0));
             SetColor(Color.EditorSelection, Colors.LightGray);
             SetColor(Color.EditorLineNumbers, Colors.LightGray);
 
@@ -53,44 +53,44 @@ namespace RATools.Services
             SetColor(Color.EditorIntegerConstant, Colors.DarkGray);
             SetColor(Color.EditorStringConstant, Colors.DarkSeaGreen);
             SetColor(Color.EditorVariable, Colors.Violet);
-            SetColor(Color.EditorFunctionDefinition, System.Windows.Media.Color.FromRgb(0xC0, 0x40, 0xD0));
+            SetColor(Color.EditorFunctionDefinition, Avalonia.Media.Color.FromRgb(0xC0, 0x40, 0xD0));
             SetColor(Color.EditorFunctionCall, Colors.DarkViolet);
 
-            SetColor(Color.DiffAdded, System.Windows.Media.Color.FromRgb(0x00, 0xD0, 0x40));
-            SetColor(Color.DiffRemoved, System.Windows.Media.Color.FromRgb(0xE0, 0x40, 0x40));
+            SetColor(Color.DiffAdded, Avalonia.Media.Color.FromRgb(0x00, 0xD0, 0x40));
+            SetColor(Color.DiffRemoved, Avalonia.Media.Color.FromRgb(0xE0, 0x40, 0x40));
 
             _themeName = "Default";
         }
 
         public static void InitDark()
         {
-            SetColor(Color.Background, System.Windows.Media.Color.FromRgb(0x12, 0x12, 0x12));
-            SetColor(Color.Foreground, System.Windows.Media.Color.FromRgb(0x90, 0x90, 0x90));
-            SetColor(Color.ScrollBarBackground, System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x20));
-            SetColor(Color.ScrollBarForeground, System.Windows.Media.Color.FromRgb(0x38, 0x38, 0x38));
-            SetColor(Color.EditorSelection, System.Windows.Media.Color.FromRgb(0x30, 0x30, 0x30));
-            SetColor(Color.EditorLineNumbers, System.Windows.Media.Color.FromRgb(0x50, 0x50, 0x50));
+            SetColor(Color.Background, Avalonia.Media.Color.FromRgb(0x12, 0x12, 0x12));
+            SetColor(Color.Foreground, Avalonia.Media.Color.FromRgb(0x90, 0x90, 0x90));
+            SetColor(Color.ScrollBarBackground, Avalonia.Media.Color.FromRgb(0x20, 0x20, 0x20));
+            SetColor(Color.ScrollBarForeground, Avalonia.Media.Color.FromRgb(0x38, 0x38, 0x38));
+            SetColor(Color.EditorSelection, Avalonia.Media.Color.FromRgb(0x30, 0x30, 0x30));
+            SetColor(Color.EditorLineNumbers, Avalonia.Media.Color.FromRgb(0x50, 0x50, 0x50));
 
-            SetColor(Color.EditorKeyword, System.Windows.Media.Color.FromRgb(0xC0, 0x80, 0xC0));
-            SetColor(Color.EditorComment, System.Windows.Media.Color.FromRgb(0x60, 0x70, 0xA0));
-            SetColor(Color.EditorIntegerConstant, System.Windows.Media.Color.FromRgb(0x70, 0x70, 0x80));
-            SetColor(Color.EditorStringConstant, System.Windows.Media.Color.FromRgb(0xC0, 0xC0, 0x80));
-            SetColor(Color.EditorVariable, System.Windows.Media.Color.FromRgb(0x90, 0xA0, 0xC0));
-            SetColor(Color.EditorFunctionDefinition, System.Windows.Media.Color.FromRgb(0x80, 0xA0, 0x90));
-            SetColor(Color.EditorFunctionCall, System.Windows.Media.Color.FromRgb(0xC0, 0xB8, 0xB8));
+            SetColor(Color.EditorKeyword, Avalonia.Media.Color.FromRgb(0xC0, 0x80, 0xC0));
+            SetColor(Color.EditorComment, Avalonia.Media.Color.FromRgb(0x60, 0x70, 0xA0));
+            SetColor(Color.EditorIntegerConstant, Avalonia.Media.Color.FromRgb(0x70, 0x70, 0x80));
+            SetColor(Color.EditorStringConstant, Avalonia.Media.Color.FromRgb(0xC0, 0xC0, 0x80));
+            SetColor(Color.EditorVariable, Avalonia.Media.Color.FromRgb(0x90, 0xA0, 0xC0));
+            SetColor(Color.EditorFunctionDefinition, Avalonia.Media.Color.FromRgb(0x80, 0xA0, 0x90));
+            SetColor(Color.EditorFunctionCall, Avalonia.Media.Color.FromRgb(0xC0, 0xB8, 0xB8));
 
-            SetColor(Color.DiffAdded, System.Windows.Media.Color.FromRgb(0x20, 0x80, 0x40));
-            SetColor(Color.DiffRemoved, System.Windows.Media.Color.FromRgb(0x80, 0x20, 0x20));
+            SetColor(Color.DiffAdded, Avalonia.Media.Color.FromRgb(0x20, 0x80, 0x40));
+            SetColor(Color.DiffRemoved, Avalonia.Media.Color.FromRgb(0x80, 0x20, 0x20));
 
             _themeName = "Dark";
         }
 
-        public static System.Windows.Media.Color GetColor(Color color)
+        public static Avalonia.Media.Color GetColor(Color color)
         {
             return _colors[(int)color];
         }
 
-        public static void SetColor(Color color, System.Windows.Media.Color value)
+        public static void SetColor(Color color, Avalonia.Media.Color value)
         {
             var oldValue = _colors[(int)color];
             if (value != oldValue)
@@ -102,12 +102,12 @@ namespace RATools.Services
             }
         }
 
-        private static readonly System.Windows.Media.Color[] _colors = new System.Windows.Media.Color[16];
+        private static readonly Avalonia.Media.Color[] _colors = new Avalonia.Media.Color[16];
         private static string _themeName;
 
         public class ColorChangedEventArgs : EventArgs
         {
-            public ColorChangedEventArgs(Color color, System.Windows.Media.Color value, System.Windows.Media.Color oldValue)
+            public ColorChangedEventArgs(Color color, Avalonia.Media.Color value, Avalonia.Media.Color oldValue)
             {
                 Color = color;
                 NewValue = value;
@@ -115,8 +115,8 @@ namespace RATools.Services
             }
 
             public Color Color { get; private set; }
-            public System.Windows.Media.Color NewValue { get; private set; }
-            public System.Windows.Media.Color OldValue { get; private set; }
+            public Avalonia.Media.Color NewValue { get; private set; }
+            public Avalonia.Media.Color OldValue { get; private set; }
         }
 
         private static void OnColorChanged(ColorChangedEventArgs e)
@@ -183,7 +183,7 @@ namespace RATools.Services
                         Byte.TryParse(rgb.Substring(2, 2), NumberStyles.HexNumber, null, out g) &&
                         Byte.TryParse(rgb.Substring(4, 2), NumberStyles.HexNumber, null, out b))
                     {
-                        SetColor(color, System.Windows.Media.Color.FromRgb(r, g, b));
+                        SetColor(color, Avalonia.Media.Color.FromRgb(r, g, b));
                     }
                 }
             }
@@ -234,7 +234,7 @@ namespace RATools.Services
                         Byte.TryParse(rgb.Substring(3, 2), NumberStyles.HexNumber, null, out g) &&
                         Byte.TryParse(rgb.Substring(5, 2), NumberStyles.HexNumber, null, out b))
                     {
-                        SetColor(color, System.Windows.Media.Color.FromRgb(r, g, b));
+                        SetColor(color, Avalonia.Media.Color.FromRgb(r, g, b));
                     }
                 }
             }

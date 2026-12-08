@@ -1,0 +1,156 @@
+<!--
+  Styles for the editor area (the asset viewers next to the navigation tree). Colors come from the
+  user's editor theme, published as Theme*Brush resources by Services/ThemeResources.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- container for an asset viewer -->
+  <Style Selector="Border.editor">
+    <Setter Property="Background" Value="{DynamicResource ThemeBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeEditorLineNumbersBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.editorTitle">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="4,2,4,0" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.editorDescription">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Margin" Value="6,0,4,2" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.editorSubtitle">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Margin" Value="6,0,4,0" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector="TextBlock.sectionHeader">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="Opacity" Value="0.85" />
+    <Setter Property="Margin" Value="4,0,0,0" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+
+  <!-- values that differ from the other source of the asset -->
+  <Style Selector="TextBlock.added">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeDiffAddedBrush}" />
+  </Style>
+  <Style Selector="TextBlock.removed">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeDiffRemovedBrush}" />
+  </Style>
+
+  <!-- link-style command buttons -->
+  <Style Selector="HyperlinkButton.subtle">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+    <Setter Property="Opacity" Value="0.7" />
+  </Style>
+  <Style Selector="HyperlinkButton.subtle:pointerover">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="HyperlinkButton.subtle /template/ ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+  </Style>
+  <Style Selector="HyperlinkButton.subtle:pointerover /template/ ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+    <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- lists inside the editor area -->
+  <Style Selector="ListBox.themed">
+    <Setter Property="Background" Value="{DynamicResource ThemeBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ListBox.themed ListBoxItem">
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+  <Style Selector="ListBox.themed ListBoxItem /template/ ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+  </Style>
+  <Style Selector="ListBox.themed ListBoxItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ThemeEditorSelectionBrush}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector="ListBox.themed ListBoxItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ThemeEditorSelectionBrush}" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <!-- floating pane (error list) header -->
+  <Style Selector="Border.paneHeader">
+    <Setter Property="Background" Value="{DynamicResource ThemeScrollBarBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ThemeEditorLineNumbersBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+  <Style Selector="Border.paneHeader TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.paneClose">
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+  </Style>
+  <Style Selector="Button.paneClose PathIcon">
+    <Setter Property="Width" Value="9" />
+    <Setter Property="Height" Value="9" />
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}" />
+  </Style>
+
+  <!-- status bar -->
+  <Style Selector="Border.statusBar">
+    <Setter Property="Background" Value="{DynamicResource JamirasFooterBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource JamirasDividerBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+  <Style Selector="Border.statusBar TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- dialogs -->
+  <Style Selector="HyperlinkButton.inline">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.card > ListBox">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.card > ListBox ListBoxItem">
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+  <Style Selector="Grid.listHeader TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource JamirasSubtleTextBrush}" />
+  </Style>
+  <Style Selector="DataGrid">
+    <Setter Property="GridLinesVisibility" Value="None" />
+    <Setter Property="IsReadOnly" Value="True" />
+    <Setter Property="CanUserResizeColumns" Value="True" />
+    <Setter Property="CanUserSortColumns" Value="True" />
+    <Setter Property="HeadersVisibility" Value="Column" />
+  </Style>
+  <Style Selector="Border.card > DataGrid">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+</Styles>

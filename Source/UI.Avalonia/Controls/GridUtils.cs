@@ -43,10 +43,12 @@ namespace Jamiras.Controls
             if ((int)e.NewValue == -1)
             {
                 splitter.PropertyChanged -= SplitterPropertyChanged;
+                splitter.AttachedToVisualTree -= SplitterAttachedToVisualTree;
             }
             else if ((int)e.OldValue == -1)
             {
                 splitter.PropertyChanged += SplitterPropertyChanged;
+                splitter.AttachedToVisualTree += SplitterAttachedToVisualTree;
                 if (!splitter.IsVisible)
                     UpdateRow(splitter);
             }
@@ -56,6 +58,12 @@ namespace Jamiras.Controls
         {
             if (e.Property == Visual.IsVisibleProperty)
                 UpdateRow((GridSplitter)sender);
+        }
+
+        private static void SplitterAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
+        {
+            // the splitter may have been hidden before it was added to the grid
+            UpdateRow((GridSplitter)sender);
         }
 
         private static void UpdateRow(GridSplitter splitter)
@@ -68,12 +76,17 @@ namespace Jamiras.Controls
             if (rowIndex < 0 || rowIndex >= grid.RowDefinitions.Count)
                 return;
 
+            // HiddenSize is only set while the row is collapsed
             var row = grid.RowDefinitions[rowIndex];
             if (splitter.IsVisible)
             {
-                row.Height = row.GetValue(HiddenSizeProperty);
+                if (row.IsSet(HiddenSizeProperty))
+                {
+                    row.Height = row.GetValue(HiddenSizeProperty);
+                    row.ClearValue(HiddenSizeProperty);
+                }
             }
-            else
+            else if (!row.IsSet(HiddenSizeProperty))
             {
                 row.SetValue(HiddenSizeProperty, row.Height);
                 row.Height = new GridLength(0);

@@ -1,0 +1,310 @@
+<!--
+  Views for a loaded game: the navigation tree, the script editor and the asset viewers.
+-->
+<DataTemplates xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:jamiras="using:Jamiras.Controls"
+               xmlns:toolwindows="using:Jamiras.ViewModels.CodeEditor.ToolWindows"
+               xmlns:vm="using:RATools.ViewModels"
+               xmlns:views="using:RATools.Views">
+
+  <!-- game -->
+  <DataTemplate DataType="vm:GameViewModel">
+    <Grid RowDefinitions="*,Auto">
+      <Grid Margin="8,8,8,6">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="260" MinWidth="140" MaxWidth="480" />
+          <ColumnDefinition Width="8" />
+          <ColumnDefinition Width="*" MinWidth="480" />
+        </Grid.ColumnDefinitions>
+
+        <Border Classes="editor">
+          <TreeView ItemsSource="{Binding NavigationNodes}"
+                    SelectedItem="{Binding SelectedNavigationNode, Mode=TwoWay}"
+                    Background="Transparent"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <TreeView.Styles>
+              <Style Selector="TreeViewItem">
+                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                <Setter Property="MinHeight" Value="26" />
+                <Setter Property="Padding" Value="0" />
+              </Style>
+              <Style Selector="Grid.navigationNode.hasMenu">
+                <Setter Property="ContextMenu">
+                  <Template>
+                    <ContextMenu ItemsSource="{Binding ContextMenu}">
+                      <ContextMenu.Styles>
+                        <Style Selector="MenuItem">
+                          <Setter Property="Header" Value="{Binding Label}" />
+                          <Setter Property="Command" Value="{Binding Command}" />
+                          <Setter Property="CommandParameter" Value="{Binding CommandParameter}" />
+                        </Style>
+                      </ContextMenu.Styles>
+                    </ContextMenu>
+                  </Template>
+                </Setter>
+              </Style>
+            </TreeView.Styles>
+            <TreeView.ItemTemplate>
+              <TreeDataTemplate ItemsSource="{Binding Children}">
+                <Grid Classes="navigationNode" Background="Transparent" ColumnDefinitions="14,18,*,Auto,Auto"
+                      Classes.hasMenu="{Binding ContextMenu, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <!-- modified state (explicitly gray to match the images) -->
+                  <TextBlock FontSize="11" VerticalAlignment="Center" Foreground="Gray"
+                             Text="{Binding CompareState, Converter={x:Static views:Converters.CompareStateGlyph}}"
+                             ToolTip.Tip="{Binding ModificationMessage}" />
+
+                  <Image Grid.Column="1" Width="14" Height="14" VerticalAlignment="Center"
+                         Source="{Binding ImageResourcePath, Converter={x:Static views:Converters.Image}}"
+                         ToolTip.Tip="{Binding ImageTooltip}" />
+
+                  <TextBlock Grid.Column="2" Margin="4,0" VerticalAlignment="Center"
+                             Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+
+                  <TextBlock Grid.Column="3" Margin="4,0" VerticalAlignment="Center" Opacity="0.75" FontSize="12"
+                             Text="{Binding Points}"
+                             IsVisible="{Binding ImageName, Converter={x:Static views:Converters.IsEqual}, ConverterParameter=achievement}" />
+
+                  <Image Grid.Column="4" Width="14" Height="14" Margin="0,0,4,0" VerticalAlignment="Center"
+                         Source="{Binding TypeImage, Converter={x:Static views:Converters.Image}}"
+                         ToolTip.Tip="{Binding AchievementType}"
+                         IsVisible="{Binding ImageName, Converter={x:Static views:Converters.IsEqual}, ConverterParameter=achievement}" />
+                </Grid>
+              </TreeDataTemplate>
+            </TreeView.ItemTemplate>
+          </TreeView>
+        </Border>
+
+        <GridSplitter Grid.Column="1" Background="Transparent" ResizeDirection="Columns" />
+
+        <ContentControl Grid.Column="2" Content="{Binding SelectedEditor}" />
+      </Grid>
+
+      <!-- status bar -->
+      <Border Grid.Row="1" Classes="statusBar">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <TextBlock Text="{Binding StatusBarText}" TextTrimming="CharacterEllipsis" />
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="0,0,24,0"
+                      IsVisible="{Binding CompileProgress, Converter={x:Static views:Converters.IsNonZero}}"
+                      ToolTip.Tip="{Binding CompileProgressLine, StringFormat='Processing line {0}'}">
+            <TextBlock Text="Processing" />
+            <ProgressBar Width="100" MinWidth="100" Height="6" MinHeight="6" VerticalAlignment="Center"
+                         Maximum="100" Value="{Binding CompileProgress}" />
+            <TextBlock MinWidth="32" TextAlignment="Right" Text="{Binding CompileProgress, StringFormat='{}{0}%'}" />
+          </StackPanel>
+
+          <TextBlock Grid.Column="2">
+            <Run Text="Ln " /><Run Text="{Binding Script.Editor.CursorLine, FallbackValue=0}" />
+            <Run Text="   Col " /><Run Text="{Binding Script.Editor.CursorColumn, FallbackValue=0}" />
+          </TextBlock>
+        </Grid>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- script -->
+  <DataTemplate DataType="vm:ScriptViewModel">
+    <Grid RowDefinitions="*,Auto,140">
+      <jamiras:CodeEditorView DataContext="{Binding Editor}" />
+
+      <GridSplitter Grid.Row="1" Height="8" Background="Transparent" ResizeDirection="Rows"
+                    IsVisible="{Binding Editor.ErrorsToolWindow.IsVisible}"
+                    jamiras:GridUtils.HidesRow="2" />
+
+      <Border Grid.Row="2" Classes="editor">
+        <DockPanel DataContext="{Binding Editor.ErrorsToolWindow}">
+          <Border DockPanel.Dock="Top" Classes="paneHeader">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="{Binding Caption}" />
+              <Button Grid.Column="1" Classes="paneClose" Command="{Binding CloseCommand}" ToolTip.Tip="Close">
+                <PathIcon Data="M2,1 L5,4 L6,4 L9,1 L10,2 L7,5 L7,6 L10,9 L9,10 L6,7 L5,7 L2,10 L1,9 L4,6 L4,5 L1,2 Z" />
+              </Button>
+            </Grid>
+          </Border>
+          <ContentControl Content="{Binding}" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DataTemplate>
+
+  <!-- error list -->
+  <DataTemplate DataType="toolwindows:CodeReferencesToolWindowViewModel">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="60,60,*" Margin="6,4,6,2" Opacity="0.75">
+        <TextBlock Text="Line" FontSize="12" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="1" Text="Column" FontSize="12" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="2" Text="Description" FontSize="12" FontWeight="SemiBold" />
+      </Grid>
+      <ListBox Classes="themed" ItemsSource="{Binding References}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid ColumnDefinitions="60,60,*" Background="Transparent"
+                  jamiras:CommandBinding.DoubleClickCommand="{Binding $parent[ListBox].DataContext.GotoReferenceCommand}"
+                  jamiras:CommandBinding.DoubleClickCommandParameter="{Binding}">
+              <TextBlock Text="{Binding StartLine}" />
+              <TextBlock Grid.Column="1" Text="{Binding StartColumn}" />
+              <TextBlock Grid.Column="2" Text="{Binding Message}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Message}" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </DataTemplate>
+
+  <!-- achievement -->
+  <DataTemplate DataType="vm:AchievementViewModel">
+    <Border Classes="editor">
+      <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+        <views:AssetBadge>
+          <views:AssetBadge.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="Change Image" Command="{Binding ChangeImageCommand}" />
+            </ContextMenu>
+          </views:AssetBadge.ContextMenu>
+        </views:AssetBadge>
+
+        <StackPanel Grid.Column="1" Margin="0,6,0,6" Spacing="2">
+          <views:AssetTitle />
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Classes="editorSubtitle" Classes.added="{Binding IsPointsModified}"
+                       Text="{Binding Points, StringFormat='{}{0} points'}"
+                       ToolTip.ServiceEnabled="{Binding IsPointsModified}">
+              <ToolTip.Tip>
+                <MultiBinding StringFormat="{}{0}: {1}">
+                  <Binding Path="Other.Source" />
+                  <Binding Path="Other.Points.Text" />
+                </MultiBinding>
+              </ToolTip.Tip>
+            </TextBlock>
+            <TextBlock Classes="editorSubtitle" Margin="0" Text="|" />
+            <TextBlock Classes="editorSubtitle" Classes.added="{Binding IsAchievementTypeModified}"
+                       Text="{Binding AchievementType}"
+                       ToolTip.ServiceEnabled="{Binding IsAchievementTypeModified}">
+              <ToolTip.Tip>
+                <MultiBinding StringFormat="{}{0}: {1}">
+                  <Binding Path="Other.Source" />
+                  <Binding Path="OtherAssetAchievementType" />
+                </MultiBinding>
+              </ToolTip.Tip>
+            </TextBlock>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <views:AssetId />
+            <HyperlinkButton Classes="subtle" Content="Copy Definition to Clipboard" Command="{Binding CopyDefinitionToClipboardCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="2" VerticalScrollBarVisibility="Auto">
+          <views:AssetBody />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </DataTemplate>
+
+  <!-- leaderboard -->
+  <DataTemplate DataType="vm:LeaderboardViewModel">
+    <Border Classes="editor">
+      <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+        <views:AssetBadge />
+
+        <StackPanel Grid.Column="1" Margin="0,6,0,6" Spacing="2">
+          <views:AssetTitle />
+          <views:AssetId />
+          <StackPanel Orientation="Horizontal" Spacing="24" Margin="6,0,4,0">
+            <HyperlinkButton Classes="subtle" Content="Copy Title to Clipboard" Command="{Binding CopyTitleToClipboardCommand}" />
+            <HyperlinkButton Classes="subtle" Content="Copy Description to Clipboard" Command="{Binding CopyDescriptionToClipboardCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="2" VerticalScrollBarVisibility="Auto">
+          <views:AssetBody />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </DataTemplate>
+
+  <!-- rich presence -->
+  <DataTemplate DataType="vm:RichPresenceViewModel">
+    <Border Classes="editor">
+      <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+        <views:AssetBadge />
+
+        <StackPanel Grid.Column="1" Margin="0,6,0,6" Spacing="2">
+          <views:AssetTitle />
+          <HyperlinkButton Classes="subtle" Margin="6,0,4,0" Content="Copy to Clipboard" Command="{Binding CopyToClipboardCommand}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" Grid.ColumnSpan="2" VerticalScrollBarVisibility="Auto">
+          <views:AssetBody />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </DataTemplate>
+
+  <!-- achievement list: a preview of the achievements as they'll appear on the website -->
+  <DataTemplate DataType="vm:AchievementsListViewModel">
+    <Border Classes="editor">
+      <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+        <views:AssetBadge />
+
+        <StackPanel Grid.Column="1" Margin="0,6,0,6" Spacing="2">
+          <views:AssetTitle />
+          <TextBlock Classes="editorSubtitle" Text="{Binding PointsSummary}" />
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <TextBlock Classes="editorSubtitle" Text="{Binding Id, StringFormat='Set ID: {0}'}" />
+            <HyperlinkButton Classes="subtle" Content="Export" Command="{Binding ExportCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Grid.ColumnSpan="2" Margin="8,0,8,8" CornerRadius="6" ClipToBounds="True" Background="#090F1A">
+          <ListBox ItemsSource="{Binding Achievements}" Background="Transparent"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem">
+                <Setter Property="Padding" Value="8,4" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid ColumnDefinitions="Auto,*" Height="64">
+                  <Panel Width="64" Height="64">
+                    <Panel.ContextMenu>
+                      <ContextMenu>
+                        <MenuItem Header="Change Image" Command="{Binding ChangeImageCommand}" />
+                      </ContextMenu>
+                    </Panel.ContextMenu>
+                    <Image Source="{Binding Badge}" />
+                    <Image Width="48" Height="48"
+                           Source="{Binding ViewerImage, Converter={x:Static views:Converters.Image}}"
+                           IsVisible="{Binding Badge, Converter={x:Static ObjectConverters.IsNull}}" />
+                  </Panel>
+
+                  <Grid Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Top"
+                        RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                    <TextBlock FontSize="20" FontWeight="Medium" Foreground="#9C9BB0" TextTrimming="CharacterEllipsis">
+                      <Run Text="{Binding Title}" /><Run Text=" (" /><Run Text="{Binding Points}" /><Run Text=" points)" />
+                    </TextBlock>
+
+                    <Image Grid.Column="1" Width="20" Height="20"
+                           Source="{Binding TypeImage, Converter={x:Static views:Converters.Image}}" />
+
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" FontSize="14" Foreground="#8A8483"
+                               Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+
+                    <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,4,0,0" ColumnDefinitions="*,Auto"
+                          IsVisible="{Binding MeasuredTarget, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <Border Background="#B2B1AF" BorderBrush="#3C3D3E" BorderThickness="2" CornerRadius="4" Height="8" MaxWidth="600" HorizontalAlignment="Stretch" />
+                      <TextBlock Grid.Column="1" Margin="6,-3,0,0" FontSize="12" Foreground="#7B7777" Text="{Binding MeasuredTarget}" />
+                    </Grid>
+                  </Grid>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Border>
+      </Grid>
+    </Border>
+  </DataTemplate>
+</DataTemplates>

@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:commands="using:Jamiras.Commands"
+        xmlns:controls="using:Jamiras.Controls"
+        x:Class="RATools.Views.MainWindow"
+        Icon="avares://RATools/Resources/Icon.ico"
+        Title="{Binding Game.Title, StringFormat='RA Tools - {0}', FallbackValue='RA Tools - No Game Loaded'}"
+        Width="1024" Height="768">
+  <Window.Styles>
+    <Style Selector="MenuItem#recentMenu MenuItem">
+      <Setter Property="Header" Value="{Binding}" />
+      <Setter Property="Command" Value="{Binding DataContext.OpenRecentCommand, RelativeSource={RelativeSource AncestorType=Window, Tree=Logical}}" />
+      <Setter Property="CommandParameter" Value="{Binding}" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel controls:CommandBinding.FileDropCommand="{Binding DragDropScriptCommand}">
+    <Menu DockPanel.Dock="Top" DragDrop.AllowDrop="False" Padding="4,2">
+      <MenuItem Header="_File">
+        <MenuItem Header="_New Script" Command="{Binding NewScriptCommand}" />
+        <MenuItem Header="_Open Script" Command="{Binding OpenScriptCommand}" />
+        <MenuItem Header="_Save Script" Command="{Binding SaveScriptCommand}" InputGesture="Ctrl+S" HotKey="Ctrl+S" />
+        <MenuItem Header="Save Script _As" Command="{Binding SaveScriptAsCommand}" />
+        <MenuItem Header="Re_vert" Command="{Binding RefreshScriptCommand}" InputGesture="F5" HotKey="F5" />
+        <Separator />
+        <MenuItem x:Name="recentMenu" Header="_Recent" ItemsSource="{Binding RecentFiles}" />
+        <Separator />
+        <MenuItem Header="S_ettings..." Command="{Binding SettingsCommand}" />
+        <Separator />
+        <MenuItem Header="E_xit" Command="{Binding ExitCommand}" InputGesture="Alt+F4" />
+      </MenuItem>
+      <MenuItem Header="_Edit">
+        <MenuItem Header="_Goto Line" Command="{Binding Game.SelectedEditor.Editor.GotoLineCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+G" />
+        <MenuItem Header="Goto _Definition" Command="{Binding Game.SelectedEditor.Editor.GotoDefinitionCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="F12" />
+        <MenuItem Header="_Find" Command="{Binding Game.SelectedEditor.Editor.FindCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+F" />
+        <MenuItem Header="R_eplace" Command="{Binding Game.SelectedEditor.Editor.ReplaceCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+H" />
+        <Separator />
+        <MenuItem Header="_Undo" Command="{Binding Game.SelectedEditor.Editor.UndoCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+Z" />
+        <MenuItem Header="_Redo" Command="{Binding Game.SelectedEditor.Editor.RedoCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+Y" />
+        <Separator />
+        <MenuItem Header="Cu_t" Command="{Binding Game.SelectedEditor.Editor.CutCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+X" />
+        <MenuItem Header="_Copy" Command="{Binding Game.SelectedEditor.Editor.CopyCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+C" />
+        <MenuItem Header="_Paste" Command="{Binding Game.SelectedEditor.Editor.PasteCommand, FallbackValue={x:Static commands:DisabledCommand.Instance}}" InputGesture="Ctrl+V" />
+        <Separator />
+        <MenuItem Header="Update _Local" Command="{Binding UpdateLocalCommand}" InputGesture="Ctrl+L" HotKey="Ctrl+L" />
+      </MenuItem>
+      <MenuItem Header="_View">
+        <MenuItem Header="_Hexadecimal Values" ToggleType="CheckBox" IsChecked="{Binding ShowHexValues}" />
+        <Separator />
+        <MenuItem Header="_Error List" ToggleType="CheckBox" IsChecked="{Binding Game.SelectedEditor.Editor.ErrorsToolWindow.IsVisible, FallbackValue=False}" InputGesture="Ctrl+E" />
+      </MenuItem>
+      <MenuItem Header="_Analysis">
+        <MenuItem Header="Open _Tickets" Command="{Binding OpenTicketsCommand}" />
+        <MenuItem Header="Game _Badges" Command="{Binding GameBadgesCommand}" />
+        <MenuItem Header="Game _Stats" Command="{Binding GameStatsCommand}" />
+        <MenuItem Header="Game _Progression" Command="{Binding GameProgressionCommand}" />
+        <MenuItem Header="Unlock _Distance" Command="{Binding UnlockDistanceCommand}" />
+        <MenuItem Header="_User Masteries" Command="{Binding UserMasteriesCommand}" />
+        <MenuItem Header="_Conditions" Command="{Binding ConditionsAnalyzerCommand}" IsVisible="{Binding HasDumpDirectory}" />
+        <MenuItem Header="_Mastery" Command="{Binding MasteryCommand}" IsVisible="{Binding HasDumpDirectory}" />
+      </MenuItem>
+      <MenuItem Header="_Help">
+        <MenuItem Header="_About" Command="{Binding AboutCommand}" />
+      </MenuItem>
+    </Menu>
+
+    <ContentControl Content="{Binding Game}" />
+  </DockPanel>
+</Window>

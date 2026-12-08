@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.AssetTitle">
+  <!-- title and description of an asset, highlighted if they differ from the other source -->
+  <StackPanel Spacing="2">
+    <TextBlock Classes="editorTitle" Classes.added="{Binding IsTitleModified}"
+               Text="{Binding Title}" ToolTip.ServiceEnabled="{Binding IsTitleModified}">
+      <ToolTip.Tip>
+        <MultiBinding StringFormat="{}{0}: {1}">
+          <Binding Path="Other.Source" />
+          <Binding Path="Other.Title.Text" />
+        </MultiBinding>
+      </ToolTip.Tip>
+    </TextBlock>
+    <TextBlock Classes="editorDescription" Classes.added="{Binding IsDescriptionModified}"
+               Text="{Binding Description}" ToolTip.ServiceEnabled="{Binding IsDescriptionModified}">
+      <ToolTip.Tip>
+        <MultiBinding StringFormat="{}{0}: {1}">
+          <Binding Path="Other.Source" />
+          <Binding Path="Other.Description.Text" />
+        </MultiBinding>
+      </ToolTip.Tip>
+    </TextBlock>
+  </StackPanel>
+</UserControl>

@@ -14,7 +14,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Windows.Media;
+using Avalonia.Media;
 
 namespace RATools.ViewModels
 {
@@ -747,7 +747,6 @@ namespace RATools.ViewModels
             private static Brush CreateBrush(Theme.Color color)
             {
                 var brush = new SolidColorBrush(Theme.GetColor(color));
-                brush.Freeze();
                 return brush;
             }
 

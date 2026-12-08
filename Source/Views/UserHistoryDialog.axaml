@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.UserHistoryDialog"
+             Width="800" Height="600">
+  <Grid RowDefinitions="Auto,*" Margin="16">
+    <TextBlock Classes="headline" Text="{Binding Summary}" Margin="0,0,0,10" />
+    <Border Grid.Row="1" Classes="card" Padding="0">
+      <DataGrid ItemsSource="{Binding Unlocks}">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Unlocked" Width="170" Binding="{Binding UnlockTime, TargetNullValue='[Unknown]'}" />
+          <DataGridTextColumn Header="Achievement" Width="220" Binding="{Binding Title}" />
+          <DataGridTextColumn Header="Description" Width="*" Binding="{Binding Description}" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+  </Grid>
+</UserControl>

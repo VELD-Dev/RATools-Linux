@@ -1,10 +1,7 @@
-﻿using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace RATools.Views
 {
-    /// <summary>
-    /// Interaction logic for OpenTicketsDialog.xaml
-    /// </summary>
     public partial class OpenTicketsDialog : UserControl
     {
         public OpenTicketsDialog()

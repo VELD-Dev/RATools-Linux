@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.OpenTicketsDialog"
+             Width="880" Height="540">
+  <Panel>
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="320,12,*" Margin="16">
+      <TextBlock Classes="headline" Margin="0,0,0,8">
+        <Run Text="Games with Tickets: " /><Run Text="{Binding TopGames.Count}" />
+      </TextBlock>
+      <Border Grid.Row="1" Classes="card" Padding="0">
+        <DataGrid ItemsSource="{Binding TopGames}">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="Game" Width="*" SortMemberPath="GameName">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding GameName}"
+                                   Command="{Binding $parent[DataGrid].DataContext.OpenGameCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="Tickets" Width="70" SortMemberPath="OpenTickets">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" HorizontalAlignment="Right" Content="{Binding OpenTickets}"
+                                   Command="{Binding $parent[DataGrid].DataContext.OpenGameTicketsCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+
+      <TextBlock Grid.Column="2" Classes="headline" Margin="0,0,0,8">
+        <Run Text="Achievements with Tickets: " /><Run Text="{Binding TopAchievements.Count}" />
+      </TextBlock>
+      <Border Grid.Row="1" Grid.Column="2" Classes="card" Padding="0">
+        <DataGrid ItemsSource="{Binding TopAchievements}">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="Achievement" Width="*" SortMemberPath="AchievementName">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding AchievementName}"
+                                   Command="{Binding $parent[DataGrid].DataContext.OpenAchievementCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="Game" Width="*" SortMemberPath="Game.GameName">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding Game.GameName}"
+                                   Command="{Binding $parent[DataGrid].DataContext.OpenGameCommand}" CommandParameter="{Binding Game}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Tickets" Width="70" Binding="{Binding OpenTickets.Count}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+
+    <ContentControl Content="{Binding Progress}" />
+  </Panel>
+</UserControl>

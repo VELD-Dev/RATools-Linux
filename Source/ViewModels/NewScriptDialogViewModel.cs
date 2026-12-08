@@ -162,7 +162,7 @@ namespace RATools.ViewModels
                 var dumpAchievement = new DumpAsset(publishedAchievement.Id, publishedAchievement.Title)
                 {
                     Type = DumpAssetType.Achievement,
-                    ViewerImage = "/RATools;component/Resources/achievement.png",
+                    ViewerImage = "avares://RATools/Resources/achievement.png",
                     ViewerType = "Achievement",
                 };
 
@@ -197,7 +197,7 @@ namespace RATools.ViewModels
                     dumpAchievement = new DumpAsset(localAchievement.Id, localAchievement.Title)
                     {
                         Type = DumpAssetType.Achievement,
-                        ViewerImage = "/RATools;component/Resources/achievement.png",
+                        ViewerImage = "avares://RATools/Resources/achievement.png",
                         ViewerType = "Local Achievement",
                         IsUnpromoted = true
                     };
@@ -215,7 +215,7 @@ namespace RATools.ViewModels
                 var dumpLeaderboard = new DumpAsset(publishedLeaderboard.Id, publishedLeaderboard.Title)
                 {
                     Type = DumpAssetType.Leaderboard,
-                    ViewerImage = "/RATools;component/Resources/leaderboard.png",
+                    ViewerImage = "avares://RATools/Resources/leaderboard.png",
                     ViewerType = "Leaderboard",
                 };
 
@@ -238,7 +238,7 @@ namespace RATools.ViewModels
                     dumpLeaderboard = new DumpAsset(localLeaderboard.Id, localLeaderboard.Title)
                     {
                         Type = DumpAssetType.Achievement,
-                        ViewerImage = "/RATools;component/Resources/leaderboard.png",
+                        ViewerImage = "avares://RATools/Resources/leaderboard.png",
                         ViewerType = "Local Leaderboard",
                         IsUnpromoted = true
                     };
@@ -424,7 +424,7 @@ namespace RATools.ViewModels
                     var dumpLookup = new DumpAsset(0, macro.Name)
                     {
                         Type = DumpAssetType.Lookup,
-                        ViewerImage = "/RATools;component/Resources/script.png",
+                        ViewerImage = "avares://RATools/Resources/script.png",
                         ViewerType = "Lookup"
                     };
                     dumpLookup.PropertyChanged += DumpAsset_PropertyChanged;
@@ -437,7 +437,7 @@ namespace RATools.ViewModels
                 var dumpRichPresence = new DumpAsset(0, "Rich Presence Script")
                 {
                     Type = DumpAssetType.RichPresence,
-                    ViewerImage = "/RATools;component/Resources/rich_presence.png",
+                    ViewerImage = "avares://RATools/Resources/rich_presence.png",
                     ViewerType = "Rich Presence"
                 };
 

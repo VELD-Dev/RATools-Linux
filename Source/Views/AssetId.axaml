@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:RATools.Views"
+             x:Class="RATools.Views.AssetId"
+             IsVisible="{Binding Id, Converter={x:Static views:Converters.IsNonZero}}">
+  <StackPanel Orientation="Horizontal">
+    <TextBlock Classes="editorSubtitle" Text="{Binding Id, StringFormat='ID: {0}'}" />
+    <TextBlock Classes="editorSubtitle" Margin="0" Text="(Unpromoted)"
+               IsVisible="{Binding Published.Asset.IsUnpromoted, FallbackValue=False}" />
+  </StackPanel>
+</UserControl>

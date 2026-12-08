@@ -5,6 +5,7 @@ using System;
 using System.Diagnostics;
 using System.Text;
 using System.Windows.Input;
+using Avalonia.Input;
 
 namespace RATools.ViewModels
 {
@@ -79,21 +80,21 @@ namespace RATools.ViewModels
                     }
                     else
                     {
-                        var modifiers = ModifierKeys.None;
+                        var modifiers = KeyModifiers.None;
                         foreach (var modifier in parts[1].Split('+'))
                         {
                             if (modifier == "Ctrl")
-                                modifiers |= ModifierKeys.Control;
+                                modifiers |= KeyModifiers.Control;
                             else if (modifier == "Shift")
-                                modifiers |= ModifierKeys.Shift;
+                                modifiers |= KeyModifiers.Shift;
                             else if (modifier == "Alt")
-                                modifiers |= ModifierKeys.Alt;
+                                modifiers |= KeyModifiers.Alt;
                             else
                             {
                                 Key key;
                                 if (Enum.TryParse(modifier, out key))
                                 {
-                                    if (key == Key.S && modifiers == ModifierKeys.Control)
+                                    if (key == Key.S && modifiers == KeyModifiers.Control)
                                     {
                                         _owner.Script.ResetModified();
                                     }

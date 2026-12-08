@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:RATools.Views"
+             x:Class="RATools.Views.AssetBadge">
+  <!-- the asset's badge, or an icon for the type of asset if it doesn't have one -->
+  <Border Margin="8" VerticalAlignment="Top" CornerRadius="8" ClipToBounds="True"
+          BorderThickness="1" BorderBrush="{DynamicResource ThemeEditorLineNumbersBrush}">
+    <Panel Width="64" Height="64">
+      <Image Source="{Binding Badge}" />
+      <Image Width="48" Height="48"
+             Source="{Binding ViewerImage, Converter={x:Static views:Converters.Image}}"
+             IsVisible="{Binding Badge, Converter={x:Static ObjectConverters.IsNull}}" />
+    </Panel>
+  </Border>
+</UserControl>

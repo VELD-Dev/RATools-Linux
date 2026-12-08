@@ -1,74 +1,57 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="RATools.properties" />
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Platforms>AnyCPU;x86</Platforms>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
-    <UseWPF>true</UseWPF>
     <BaseOutputPath>..\bin\</BaseOutputPath>
     <PackageIcon>Icon.png</PackageIcon>
     <ApplicationIcon>Resources\Icon.ico</ApplicationIcon>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="Data\**" />
     <Compile Remove="Parser\**" />
     <Compile Remove="rascript-cli\**" />
-    <EmbeddedResource Remove="Data\**" />
-    <EmbeddedResource Remove="Parser\**" />
-    <EmbeddedResource Remove="rascript-cli\**" />
-    <None Remove="Data\**" />
-    <None Remove="Parser\**" />
-    <None Remove="rascript-cli\**" />
-    <Page Remove="Data\**" />
-    <Page Remove="Parser\**" />
-    <Page Remove="rascript-cli\**" />
+    <Compile Remove="UI.Avalonia\**" />
+    <EmbeddedResource Remove="Data\**;Parser\**;rascript-cli\**;UI.Avalonia\**" />
+    <None Remove="Data\**;Parser\**;rascript-cli\**;UI.Avalonia\**" />
+    <AvaloniaXaml Remove="Data\**;Parser\**;rascript-cli\**;UI.Avalonia\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Resources\folder.png" />
-    <None Remove="Resources\missable.png" />
-    <None Remove="Resources\progression.png" />
-    <None Remove="Resources\win-condition.png" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Core\Core\Source\Jamiras.Core.csproj" />
-    <ProjectReference Include="..\Core\UI\WPF\Source\Jamiras.UI.WPF.csproj" />
+    <ProjectReference Include="UI.Avalonia\Jamiras.UI.Avalonia.csproj" />
     <ProjectReference Include="Data\RATools.Data.csproj" />
     <ProjectReference Include="Parser\RATools.Parser.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-    <_Parameter1>RATools.Tests</_Parameter1>
+      <_Parameter1>RATools.Tests</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Resources\Icon.ico" />
+    <AvaloniaResource Include="Resources\*.png;Resources\Icon.ico" />
   </ItemGroup>
 
+  <!-- TODO: remove once the dialogs are ported -->
   <ItemGroup>
-    <Resource Include="Resources\achievement.png" />
-    <Resource Include="Resources\folder.png" />
-    <Resource Include="Resources\Icon.png" />
-    <Resource Include="Resources\leaderboard.png" />
-    <Resource Include="Resources\missable.png" />
-    <Resource Include="Resources\progression.png" />
-    <Resource Include="Resources\rich_presence.png" />
-    <Resource Include="Resources\script.png" />
-    <Resource Include="Resources\win-condition.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Page Update="Views\GameProgressionDialog.xaml">
-      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
-    </Page>
+    <Compile Remove="Views\*Dialog.xaml.cs" />
+    <None Include="Views\*.xaml" />
   </ItemGroup>
 
 </Project>

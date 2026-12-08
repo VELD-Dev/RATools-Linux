@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.GameProgressionDialog"
+             Width="460" Height="560">
+  <Panel>
+    <Grid RowDefinitions="Auto,*" Margin="16">
+      <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+        <TextBlock Text="Game ID" VerticalAlignment="Center" />
+        <TextBox Text="{Binding GameId}" Width="100" TextAlignment="Right" />
+        <Button Classes="accent" Command="{Binding SearchCommand}" Content="Search" IsDefault="True" />
+      </StackPanel>
+
+      <Border Grid.Row="1" Classes="card" Padding="0">
+        <DataGrid x:Name="achievements" ItemsSource="{Binding Achievements}">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="Achievement" Width="*" SortMemberPath="Title">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <HyperlinkButton Classes="inline" Margin="8,0" Content="{Binding Title}"
+                                   Command="{Binding $parent[DataGrid].DataContext.ShowAchievementCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="Distance" Width="90" SortMemberPath="Distance">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock Margin="8,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding FormattedDistance}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Header="Count" Width="70" SortMemberPath="TotalDistanceCount">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock Margin="8,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding TotalDistanceCount}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+
+    <ContentControl Content="{Binding Progress}" />
+  </Panel>
+</UserControl>

@@ -1,10 +1,7 @@
-﻿using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace RATools.Views
 {
-    /// <summary>
-    /// Interaction logic for UserHistoryDialog.xaml
-    /// </summary>
     public partial class UserHistoryDialog : UserControl
     {
         public UserHistoryDialog()

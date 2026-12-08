@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="RATools.Views.CodeNotes">
+  <!-- code note for a requirement, shortened to one line with the full note in a tool tip -->
+  <StackPanel Orientation="Horizontal" Spacing="6">
+    <TextBlock Classes="notes" Classes.addAddress="{Binding IsAddAddress}" Text="{Binding NotesShort}" />
+    <Border BorderBrush="{DynamicResource ThemeScrollBarForegroundBrush}" BorderThickness="1.5" CornerRadius="4"
+            Padding="4,0" VerticalAlignment="Center" ToolTip.Tip="{Binding Notes}"
+            IsVisible="{Binding IsNoteShortened}">
+      <TextBlock Text="…" FontWeight="Bold" Margin="0,-3,0,0" />
+    </Border>
+  </StackPanel>
+</UserControl>

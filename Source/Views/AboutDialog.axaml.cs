@@ -1,10 +1,7 @@
-﻿using System.Windows.Controls;
+using Avalonia.Controls;
 
 namespace RATools.Views
 {
-    /// <summary>
-    /// Interaction logic for AboutDialog.xaml
-    /// </summary>
     public partial class AboutDialog : UserControl
     {
         public AboutDialog()
