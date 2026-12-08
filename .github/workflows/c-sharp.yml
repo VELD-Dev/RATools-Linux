@@ -8,7 +8,18 @@ on:
 
 jobs:
   Build-and-Tests:
-    runs-on: windows-2025-vs2026 # TODO: change back to windows-latest after May 5 (see https://github.com/actions/runner-images/issues/13638)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: windows-latest
+            rid: win-x64
+          - os: macos-latest
+            rid: osx-arm64
+
+    runs-on: ${{ matrix.os }}
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -20,20 +31,35 @@ jobs:
       with:
         dotnet-version: 10.x
 
-    - name: Install MSBuild
-      uses: microsoft/setup-msbuild@v2
-
     - name: Install dependencies
       run: dotnet restore RATools.sln
 
     - name: Build
-      run: msbuild.exe RATools.sln -p:Configuration=Release -p:Platform="Any CPU"
+      run: dotnet build RATools.sln --no-restore -c Release
 
     - name: Run Data Tests
-      run: dotnet test Tests\Data\bin\Release\net10.0-windows\RATools.Data.Tests.dll
+      run: dotnet test Tests/Data/RATools.Data.Tests.csproj --no-build -c Release
 
     - name: Run Parser Tests
-      run: dotnet test Tests\Parser\bin\Release\net10.0-windows\RATools.Parser.Tests.dll
+      run: dotnet test Tests/Parser/RATools.Parser.Tests.csproj --no-build -c Release
 
     - name: Run RATools Tests
-      run: dotnet test Tests\bin\Release\net10.0-windows\RATools.Tests.dll
+      run: dotnet test Tests/RATools.Tests.csproj --no-build -c Release
+
+    - name: Publish RATools
+      run: dotnet publish Source/RATools.csproj -c Release -r ${{ matrix.rid }} --self-contained -o publish/RATools
+
+    - name: Publish rascript-cli
+      run: dotnet publish Source/rascript-cli/rascript-cli.csproj -c Release -r ${{ matrix.rid }} --self-contained -o publish/rascript-cli
+
+    - name: Upload RATools
+      uses: actions/upload-artifact@v4
+      with:
+        name: RATools-${{ matrix.rid }}
+        path: publish/RATools
+
+    - name: Upload rascript-cli
+      uses: actions/upload-artifact@v4
+      with:
+        name: rascript-cli-${{ matrix.rid }}
+        path: publish/rascript-cli
